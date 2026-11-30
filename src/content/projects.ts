@@ -1,4 +1,4 @@
-import { FaGithub, FaGlobe } from "react-icons/fa"
+import { FaGlobe } from "react-icons/fa"
 import { PiLinkSimpleBold } from "react-icons/pi"
 
 export const PROJECTS = {
@@ -11,11 +11,6 @@ export const PROJECTS = {
       imageHeight: 866,
       tags: ["1 Star", "0 Fork", "TypeScript", "PLpgSQL", "css"],
       links: [
-        {
-          name: "DgCost Recetario App Repository",
-          url: "https://github.com/arcanoix/dgbakerycake-recetario-app",
-          icon: FaGithub,
-        },
         {
           name: "DgCost Website",
           url: "https://www.dgcost.online/",
@@ -65,11 +60,6 @@ export const PROJECTS = {
       imageHeight: 866,
       tags: ["1 Estrella", "0 Forks", "TypeScript", "PLpgSQL", "css"],
       links: [
-        {
-          name: "Repositorio de la app DgCost Recetario",
-          url: "https://github.com/arcanoix/dgbakerycake-recetario-app",
-          icon: FaGithub,
-        },
         {
           name: "Sitio web de DgCost",
           url: "https://www.dgcost.online/",
