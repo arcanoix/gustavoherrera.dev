@@ -5,7 +5,7 @@ export const PROJECTS = {
   en: [
     {
       title: "DgCost",
-      description: "DgCost is a simple cost calculation tool for developers.",
+      description: "DgCost is a simple cost calculation tool for gastronomy.",
       image: "/images/dgcost.png",
       imageWidth: 1389,
       imageHeight: 866,
@@ -54,7 +54,7 @@ export const PROJECTS = {
     {
       title: "DgCost",
       description:
-        "DgCost es una herramienta sencilla de cálculo de costos para desarrolladores.",
+        "DgCost es una herramienta sencilla de cálculo de costos para el mundo de la gastronomía.",
       image: "/images/dgcost.png",
       imageWidth: 1389,
       imageHeight: 866,
