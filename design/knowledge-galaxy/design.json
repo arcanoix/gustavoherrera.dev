@@ -1,0 +1,13 @@
+{
+  "title": "Knowledge Galaxy",
+  "brief": "A portfolio journey from Gustavo Herrera's introduction through his technology stack, work and contact, with a scroll-driven hero and a static alternative.",
+  "artboards": [
+    {
+      "file": "01-orbital-journey.html",
+      "title": "Orbital Journey",
+      "tradeoff": "The hero gets the cinematic zoom; the following chapters keep a quiet, readable orbital motif.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
