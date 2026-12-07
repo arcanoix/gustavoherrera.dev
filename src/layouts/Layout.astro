@@ -45,7 +45,7 @@ const imageAlt = t("meta.imageAlt")
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://www.gustavoherrera.dev/#gustavo-herrera",
+  "@id": new URL("/#gustavo-herrera", Astro.site).href,
   name: profile.name,
   alternateName: profile.alternateName,
   jobTitle: profile.jobTitle[lang],
