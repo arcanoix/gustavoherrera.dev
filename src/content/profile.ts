@@ -14,8 +14,8 @@ export const profile = {
   telephone: "+584121367894",
   image: "https://avatars.githubusercontent.com/u/6331999?v=4",
   jobTitle: {
-    en: "AI Engineer & Senior Fullstack Developer",
-    es: "Ingeniero de IA y desarrollador fullstack senior",
+    en: "Automation, software development, and systems integration",
+    es: "Automatización, desarrollo de software e integración de sistemas",
   },
   sameAs: Object.values(links),
 } as const

@@ -24,4 +24,33 @@
       setTimeout(loadGoogleAnalytics, 1200)
     })
   }
+
+  document.addEventListener("click", function (event) {
+    var target = event.target
+    if (!target || !target.closest) return
+    var link = target.closest("a")
+    if (!link) return
+
+    var menu = link.closest("details.nav-menu")
+    if (menu) menu.open = false
+
+    var tracked = link.getAttribute("data-analytics")
+    if (!tracked || typeof window.gtag !== "function") return
+    var names = tracked.split(/\s+/)
+    var placement = link.getAttribute("data-placement") || ""
+    var linkUrl = link.getAttribute("href") || ""
+    for (var i = 0; i < names.length; i++) {
+      if (!names[i]) continue
+      window.gtag("event", names[i], {
+        placement: placement,
+        link_url: linkUrl,
+      })
+    }
+  })
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return
+    var openMenus = document.querySelectorAll("details.nav-menu[open]")
+    for (var i = 0; i < openMenus.length; i++) openMenus[i].open = false
+  })
 </script>
