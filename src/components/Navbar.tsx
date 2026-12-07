@@ -61,13 +61,17 @@ const Navbar = ({ lang }: NavbarProps) => {
         <div className="flex items-center gap-2">
           <a
             href={altLangHref}
+            hrefLang={lang === "en" ? "es" : "en"}
             aria-label={t("nav.switchTo")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5"
           >
-            <Languages className="h-3.5 w-3.5" />
+            <Languages className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{altLangLabel}</span>
           </a>
-          <ModeToggle />
+          <ModeToggle
+            labelToDark={t("theme.toDark")}
+            labelToLight={t("theme.toLight")}
+          />
           <a
             href="#contact"
             className="primary-action hidden min-h-10 items-center rounded-xl px-4 py-2 text-sm font-medium sm:inline-flex"

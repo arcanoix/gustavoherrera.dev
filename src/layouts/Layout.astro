@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar"
 import ConstellationCanvas from "@/components/ConstellationCanvas"
 import { useTranslations } from "@/i18n/utils"
 import { defaultLang, localePaths, type Lang } from "@/i18n/ui"
+import { profile } from "@/content/profile"
 
 interface Props {
   lang?: Lang
@@ -13,53 +14,100 @@ interface Props {
 const { lang = defaultLang } = Astro.props
 const t = useTranslations(lang)
 const title = t("meta.title")
+const description = t("meta.description")
 const canonical = new URL(localePaths[lang], Astro.site)
+const ogImage = new URL(
+  lang === "es" ? "/images/og-es.jpg" : "/images/og.jpg",
+  Astro.site
+)
+const imageAlt = t("meta.imageAlt")
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.gustavoherrera.dev/#gustavo-herrera",
+  name: profile.name,
+  alternateName: profile.alternateName,
+  jobTitle: profile.jobTitle[lang],
+  url: canonical.href,
+  image: profile.image,
+  email: profile.email,
+  telephone: profile.telephone,
+  homeLocation: {
+    "@type": "Place",
+    name: "Venezuela",
+  },
+  sameAs: profile.sameAs,
+}
+const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
 ---
 
 <!doctype html>
-<html lang={lang} class="dark scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/fav.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={t("meta.description")} />
-    <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:description" content={t("meta.ogDescription")} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:creator" content="@arcanoix_" />
-    {Object.entries(localePaths).map(([locale, path]) => (
-      <link rel="alternate" hreflang={locale} href={new URL(path, Astro.site)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(localePaths[defaultLang], Astro.site)} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Michroma&display=swap"
-      rel="stylesheet"
-    />
     <script is:inline>
       ;(function () {
         try {
-          var saved = localStorage.getItem("theme")
-          if (saved === "light") {
-            document.documentElement.classList.remove("dark")
-          } else {
-            document.documentElement.classList.add("dark")
-          }
+          var stored = localStorage.getItem("theme")
+          var prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches
+          var dark = stored === "dark" || (stored !== "light" && prefersDark)
+          document.documentElement.classList.toggle("dark", dark)
         } catch (e) {}
       })()
     </script>
+    <link rel="icon" type="image/svg+xml" href="/fav.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={new URL(localePaths.en, Astro.site).href}
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href={new URL(localePaths.es, Astro.site).href}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(localePaths[defaultLang], Astro.site).href}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+    <meta
+      property="og:locale:alternate"
+      content={lang === "es" ? "en_US" : "es_ES"}
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t("meta.ogDescription")} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:secure_url" content={ogImage.href} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@arcanoix_" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={t("meta.ogDescription")} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <GoogleAnalytics />
+    <script type="application/ld+json" set:html={personJson} />
   </head>
   <body
     class="bg-slate-50 text-slate-900 dark:bg-[#050507] dark:text-slate-100 antialiased selection:bg-violet-200 selection:text-violet-950 dark:selection:bg-violet-500/30 dark:selection:text-violet-100"
   >
-    <ConstellationCanvas client:load />
-    <Navbar lang={lang} client:load />
+    <ConstellationCanvas client:idle />
+    <Navbar lang={lang} client:idle />
     <div class="relative z-10">
       <slot />
     </div>

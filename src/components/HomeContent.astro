@@ -1,5 +1,6 @@
 ---
-import ProjectSection from "@/components/ProjectSection"
+import ProjectShowcase from "@/components/ProjectShowcase.astro"
+import { links, profile } from "@/content/profile"
 import PostsSection from "@/components/PostsSection"
 import Timeline from "@/components/Timeline"
 import Avatar from "@/components/Avatar"
@@ -46,7 +47,7 @@ const t = useTranslations(lang)
             </span>
             <span class="hero-accent block overflow-hidden pb-2">
               <span class="reveal-line-delay block min-h-[1.05em]">
-                <RoleTypewriter client:load />
+                <RoleTypewriter lang={lang} client:idle />
               </span>
             </span>
           </h1>
@@ -57,7 +58,7 @@ const t = useTranslations(lang)
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href="https://www.freelancer.com/u/gustavoherrera84"
+              href={links.freelancer}
               target="_blank"
               rel="noreferrer"
               class="primary-action inline-flex min-h-12 items-center rounded-xl px-6 py-3 text-sm font-semibold"
@@ -133,7 +134,7 @@ const t = useTranslations(lang)
         </div>
 
         <div class="lg:col-span-6">
-          <HeroCorePanel lang={lang} client:load />
+          <HeroCorePanel lang={lang} client:idle />
         </div>
       </div>
     </div>
@@ -148,7 +149,7 @@ const t = useTranslations(lang)
     >
       {t("section.projects")}
     </h2>
-    <ProjectSection lang={lang} client:load />
+    <ProjectShowcase lang={lang} />
   </section>
 
   <!-- Skills -->
@@ -158,7 +159,7 @@ const t = useTranslations(lang)
     >
       {t("section.skills")}
     </h2>
-    <SkillsSection lang={lang} client:load />
+    <SkillsSection lang={lang} client:visible />
   </section>
 
   <!-- Experience -->
@@ -193,11 +194,7 @@ const t = useTranslations(lang)
     </h2>
     <div class="grid grid-cols-1 gap-12 md:grid-cols-12">
       <div class="flex flex-col gap-6 md:col-span-4">
-        <Avatar
-          src="https://avatars.githubusercontent.com/u/6331999?v=4"
-          alt="Gustavo Herrera"
-          client:load
-        />
+        <Avatar src={profile.image} alt="Gustavo Herrera" client:visible />
         <dl class="flex flex-col gap-4 pt-2">
           <div>
             <dt class="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -268,60 +265,60 @@ const t = useTranslations(lang)
         class="flex flex-col justify-between gap-6 pt-8 sm:flex-row sm:items-center"
       >
         <div
-          class="flex items-center gap-5 text-xl text-slate-600 dark:text-slate-400"
+          class="flex items-center gap-2 text-xl text-slate-600 dark:text-slate-400"
         >
           <a
-            href="https://github.com/arcanoix"
+            href={links.github}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            class="transition-colors hover:text-slate-900 dark:hover:text-white"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors hover:text-slate-900 dark:hover:text-white"
           >
             <FaGithub />
           </a>
           <a
-            href="https://www.linkedin.com/in/thavoo/"
+            href={links.linkedin}
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            class="transition-colors hover:text-slate-900 dark:hover:text-white"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors hover:text-slate-900 dark:hover:text-white"
           >
             <FaLinkedin />
           </a>
           <a
-            href="https://dev.to/arcanoix"
+            href={links.dev}
             target="_blank"
             rel="noreferrer"
             aria-label="DEV"
-            class="transition-colors hover:text-slate-900 dark:hover:text-white"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors hover:text-slate-900 dark:hover:text-white"
           >
             <FaDev />
           </a>
           <a
-            href="https://x.com/arcanoix_"
+            href={links.x}
             target="_blank"
             rel="noreferrer"
             aria-label="X"
-            class="transition-colors hover:text-slate-900 dark:hover:text-white"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors hover:text-slate-900 dark:hover:text-white"
           >
             <FaXTwitter />
           </a>
           <a
-            href="https://wa.me/+584121367894"
+            href={links.whatsapp}
             target="_blank"
             rel="noreferrer"
             aria-label="WhatsApp"
-            class="transition-colors hover:text-slate-900 dark:hover:text-white"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors hover:text-slate-900 dark:hover:text-white"
           >
             <FaWhatsapp />
           </a>
         </div>
 
         <a
-          href="https://www.freelancer.com/u/gustavoherrera84"
+          href={links.freelancer}
           target="_blank"
           rel="noreferrer"
-          class="text-sm font-medium text-slate-600 hover:underline dark:text-slate-400"
+          class="inline-flex min-h-11 items-center text-sm font-medium text-slate-600 hover:underline dark:text-slate-400"
         >
           freelancer.com/u/gustavoherrera84
         </a>
