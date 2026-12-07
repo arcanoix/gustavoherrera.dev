@@ -128,6 +128,9 @@ export const ui = {
     "contact.description":
       "Tell us how your team operates today. The next step is coordinated on WhatsApp.",
     "contact.emailLabel": "Email",
+    "footer.legal": "Legal",
+    "footer.privacy": "Privacy",
+    "footer.terms": "Terms",
     "footer.made": "Made with",
     "post.readMore": "Read More",
     loading: "Loading...",
@@ -251,6 +254,9 @@ export const ui = {
     "contact.description":
       "Cuéntanos cómo opera tu equipo hoy. El siguiente paso se coordina por WhatsApp.",
     "contact.emailLabel": "Correo",
+    "footer.legal": "Información legal",
+    "footer.privacy": "Privacidad",
+    "footer.terms": "Términos",
     "footer.made": "Hecho con",
     "post.readMore": "Leer más",
     loading: "Cargando...",

@@ -10,6 +10,7 @@ import ProcessSection from "@/components/ProcessSection.astro"
 import HeroCorePanel from "@/components/HeroCorePanel"
 import { FaGithub, FaLinkedin, FaDev, FaWhatsapp } from "react-icons/fa"
 import { FaXTwitter } from "react-icons/fa6"
+import SiteFooter from "@/components/SiteFooter.astro"
 import { useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
 
@@ -371,10 +372,4 @@ const t = useTranslations(lang)
   </section>
 </main>
 
-<footer class="border-t border-violet-500/10">
-  <p
-    class="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400 sm:px-6"
-  >
-    {t("footer.made")} &#x2665; by Gustavo Herrera | @arcanoix
-  </p>
-</footer>
+<SiteFooter lang={lang} />
