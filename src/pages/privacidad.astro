@@ -1,0 +1,26 @@
+---
+import LegalDocument from "@/components/LegalDocument.astro"
+import { legalPaths, privacyDocument } from "@/content/legal"
+import { profile } from "@/content/profile"
+import Layout from "@/layouts/Layout.astro"
+import "@/styles/globals.css"
+
+const copy = privacyDocument("es", profile.email)
+const alternates = [
+  { hreflang: "es", path: legalPaths.privacy.es },
+  { hreflang: "en", path: legalPaths.privacy.en },
+  { hreflang: "x-default", path: legalPaths.privacy.en },
+]
+---
+
+<Layout
+  lang="es"
+  title={copy.title}
+  description={copy.description}
+  canonicalPath={legalPaths.privacy.es}
+  alternates={alternates}
+  robots="index, follow"
+  languageHref={legalPaths.privacy.en}
+>
+  <LegalDocument document={copy} lang="es" />
+</Layout>

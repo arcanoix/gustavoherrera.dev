@@ -1,24 +1,26 @@
 import { Languages, Menu } from "lucide-react"
 import { links } from "@/content/profile"
 import { ModeToggle } from "./ModeToggle"
+import { localePaths, type Lang } from "@/i18n/ui"
 import { useTranslations } from "@/i18n/utils"
-import type { Lang } from "@/i18n/ui"
 
 interface NavbarProps {
   lang: Lang
+  languageHref?: string
 }
 
-const Navbar = ({ lang }: NavbarProps) => {
+const Navbar = ({ lang, languageHref }: NavbarProps) => {
   const t = useTranslations(lang)
-  const altLangHref = lang === "en" ? "/es/" : "/"
+  const home = localePaths[lang]
+  const altLangHref = languageHref ?? (lang === "en" ? "/es/" : "/")
   const altLangLabel = lang === "en" ? "ES" : "EN"
 
   const navLinks = [
-    { href: "#services", label: t("nav.services") },
-    { href: "#cases", label: t("nav.cases") },
-    { href: "#process", label: t("nav.process") },
-    { href: "#about", label: t("nav.about") },
-    { href: "#contact", label: t("nav.contact") },
+    { href: `${home}#services`, label: t("nav.services") },
+    { href: `${home}#cases`, label: t("nav.cases") },
+    { href: `${home}#process`, label: t("nav.process") },
+    { href: `${home}#about`, label: t("nav.about") },
+    { href: `${home}#contact`, label: t("nav.contact") },
   ]
 
   return (
@@ -28,7 +30,7 @@ const Navbar = ({ lang }: NavbarProps) => {
         className="nav-glass mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-2.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#13101f]/80 sm:px-4"
       >
         <a
-          href="#top"
+          href={home}
           className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
         >
           <span aria-hidden="true" className="brand-mark">

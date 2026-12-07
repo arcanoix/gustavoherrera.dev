@@ -7,15 +7,36 @@ import { useTranslations } from "@/i18n/utils"
 import { defaultLang, localePaths, type Lang } from "@/i18n/ui"
 import { profile } from "@/content/profile"
 
+interface Alternate {
+  hreflang: string
+  path: string
+}
+
 interface Props {
   lang?: Lang
+  title?: string
+  description?: string
+  canonicalPath?: string
+  alternates?: Alternate[]
+  robots?: string
+  languageHref?: string
 }
 
 const { lang = defaultLang } = Astro.props
 const t = useTranslations(lang)
-const title = t("meta.title")
-const description = t("meta.description")
-const canonical = new URL(localePaths[lang], Astro.site)
+const title = Astro.props.title ?? t("meta.title")
+const description = Astro.props.description ?? t("meta.description")
+const ogDescription = Astro.props.description ?? t("meta.ogDescription")
+const canonical = new URL(
+  Astro.props.canonicalPath ?? localePaths[lang],
+  Astro.site
+)
+const alternates = Astro.props.alternates ?? [
+  { hreflang: "en", path: localePaths.en },
+  { hreflang: "es", path: localePaths.es },
+  { hreflang: "x-default", path: localePaths[defaultLang] },
+]
+const { robots } = Astro.props
 const ogImage = new URL(
   lang === "es" ? "/images/og-es.jpg" : "/images/og.jpg",
   Astro.site
@@ -28,7 +49,7 @@ const person = {
   name: profile.name,
   alternateName: profile.alternateName,
   jobTitle: profile.jobTitle[lang],
-  url: canonical.href,
+  url: new URL(localePaths[lang], Astro.site).href,
   image: profile.image,
   email: profile.email,
   telephone: profile.telephone,
@@ -62,22 +83,17 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
     <link rel="canonical" href={canonical.href} />
-    <link
-      rel="alternate"
-      hreflang="en"
-      href={new URL(localePaths.en, Astro.site).href}
-    />
-    <link
-      rel="alternate"
-      hreflang="es"
-      href={new URL(localePaths.es, Astro.site).href}
-    />
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(localePaths[defaultLang], Astro.site).href}
-    />
+    {
+      alternates.map((alternate) => (
+        <link
+          rel="alternate"
+          hreflang={alternate.hreflang}
+          href={new URL(alternate.path, Astro.site).href}
+        />
+      ))
+    }
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
@@ -86,7 +102,7 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
       content={lang === "es" ? "en_US" : "es_ES"}
     />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={t("meta.ogDescription")} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogImage.href} />
     <meta property="og:image:secure_url" content={ogImage.href} />
@@ -97,7 +113,7 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@arcanoix_" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={t("meta.ogDescription")} />
+    <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImage.href} />
     <meta name="twitter:image:alt" content={imageAlt} />
     <GoogleAnalytics />
@@ -107,7 +123,7 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
     class="bg-slate-50 text-slate-900 dark:bg-[#050507] dark:text-slate-100 antialiased selection:bg-violet-200 selection:text-violet-950 dark:selection:bg-violet-500/30 dark:selection:text-violet-100"
   >
     <ConstellationCanvas client:idle />
-    <Navbar lang={lang} client:idle />
+    <Navbar lang={lang} languageHref={Astro.props.languageHref} client:idle />
     <div class="relative z-10">
       <slot />
     </div>

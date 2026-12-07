@@ -1,0 +1,26 @@
+---
+import LegalDocument from "@/components/LegalDocument.astro"
+import { legalPaths, termsDocument } from "@/content/legal"
+import { profile } from "@/content/profile"
+import Layout from "@/layouts/Layout.astro"
+import "@/styles/globals.css"
+
+const copy = termsDocument("es", profile.email)
+const alternates = [
+  { hreflang: "es", path: legalPaths.terms.es },
+  { hreflang: "en", path: legalPaths.terms.en },
+  { hreflang: "x-default", path: legalPaths.terms.en },
+]
+---
+
+<Layout
+  lang="es"
+  title={copy.title}
+  description={copy.description}
+  canonicalPath={legalPaths.terms.es}
+  alternates={alternates}
+  robots="index, follow"
+  languageHref={legalPaths.terms.en}
+>
+  <LegalDocument document={copy} lang="es" />
+</Layout>
