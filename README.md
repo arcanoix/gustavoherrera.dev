@@ -5,7 +5,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC.svg?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Personal portfolio of **Gustavo Herrera** ([@arcanoix](https://github.com/arcanoix)), **AI Engineer & Senior Fullstack Developer** with 15+ years of experience. Showcasing work in AI agents, RAG, and scalable software platforms through a bilingual, interactive static site.
+Company site for **Gustavo Herrera** ([@arcanoix](https://github.com/arcanoix)): automation, software development, and systems integration. Bilingual (English and Spanish), with 20+ years of practice since 2005.
 
 Built with Astro, React, TypeScript source, and Tailwind CSS.
 
@@ -30,17 +30,17 @@ Open [http://localhost:4321](http://localhost:4321). English is available at `/`
 
 - **Orbital service panel:** Eight service nodes covering AI agents, RAG, SaaS, REST APIs, dashboards, mobile, web, and CFDI. Hovering over the stage pauses the orbit; hover, keyboard focus, or click selects a service and reveals its stack and description.
 - **Responsive layout:** The orbital services become a stable, two-column grid on small screens, with a mouse-driven tilt effect on the desktop panel.
-- **Rotating roles:** A typewriter cycles through AI Engineer, FullStack, Backend, Frontend, and Mobile Developer roles.
-- **Name glitch:** “Gustavo Herrera” briefly distorts into “Arcanoix” on an eight-second cycle. The alias is visible for 1.2 seconds; the accessible name remains Gustavo Herrera.
+- **Business hero:** The headline states the practice (automation, software, and systems integration). The old role typewriter is not rendered.
 
 ### Portfolio and visual experience
 
-- **English and Spanish routes:** Shared page components with language-specific navigation, copy, and portfolio data. Role titles remain in English.
-- **Project showcase:** Selecting a project displays its screenshot and details on larger screens, with direct project links available on smaller layouts.
-- **Skills and experience:** Category-filtered skill cards and a separate professional experience timeline.
+- **English and Spanish routes:** Shared page components with language-specific navigation, copy, and case studies.
+- **Case studies:** Tecnofact CFDI 4.0, DgCost, and FogonIA (in development), each with problem, solution, and result. Screenshots stay visible on small screens.
+- **How we work:** Diagnosis, proposal, build, and measurement.
+- **Background:** Skills, experience, and posts stay on the page, collapsed under the case studies.
 - **Posts, about, and contact:** External article links, professional background, and direct contact and social links.
 - **Light/dark themes:** Theme switching with localStorage persistence, a theme-aware constellation canvas, violet accents, and glass-style surfaces.
-- **Motion preferences:** Reduced-motion handling for the name glitch, typewriter, hero interactions, and background effects. The typewriter falls back to a static AI Engineer label.
+- **Motion preferences:** Reduced-motion handling for the orbital panel, hero interactions, and background effects.
 
 The service panel is a visual presentation of capabilities, not a live service-health dashboard. Project previews are screenshots, not embedded applications.
 
@@ -82,26 +82,25 @@ docker compose down
 
 Most portfolio content is stored as language-keyed TypeScript data, not Astro Content Collections. Update both language variants when changing content.
 
-| What to update                                              | File                                |
-| ----------------------------------------------------------- | ----------------------------------- |
-| Shared translated labels, metadata, hero/about/contact copy | `src/i18n/ui.ts`                    |
-| Translation lookup and fallback behavior                    | `src/i18n/utils.ts`                 |
-| Projects and screenshot references                          | `src/content/projects.ts`           |
-| Skill categories and entries                                | `src/content/skills.ts`             |
-| Professional experience                                     | `src/content/experiences.ts`        |
-| External article entries                                    | `src/content/posts.ts`              |
-| Service labels, stacks, and descriptions                    | `src/components/HeroCorePanel.tsx`  |
-| Rotating role titles                                        | `src/components/RoleTypewriter.tsx` |
-| Name alias, cycle timing, and distortion                    | `src/components/GlitchName.astro`   |
-| Shared sections and contact links                           | `src/components/HomeContent.astro`  |
-| Global colors, typography, and responsive styles            | `src/styles/globals.css`            |
-| Images and other public assets                              | `public/`                           |
+| What to update                                              | File                                                                          |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Shared translated labels, metadata, hero/about/contact copy | `src/i18n/ui.ts`                                                              |
+| Translation lookup and fallback behavior                    | `src/i18n/utils.ts`                                                           |
+| Projects and screenshot references                          | `src/content/projects.ts`                                                     |
+| Skill categories and entries                                | `src/content/skills.ts`                                                       |
+| Professional experience                                     | `src/content/experiences.ts`                                                  |
+| External article entries                                    | `src/content/posts.ts`                                                        |
+| Service labels, stacks, and descriptions                    | `src/components/HeroCorePanel.tsx`                                            |
+| Services and the four-step process                          | `src/components/ServicesSection.astro`, `src/components/ProcessSection.astro` |
+| Shared sections and contact links                           | `src/components/HomeContent.astro`                                            |
+| Global colors, typography, and responsive styles            | `src/styles/globals.css`                                                      |
+| Images and other public assets                              | `public/`                                                                     |
 
 Public assets are served from the site root: `public/images/cover.png` is available as `/images/cover.png`.
 
 ### Analytics
 
-`src/components/GoogleAnalytics.astro` contains the Google Analytics measurement ID and is included by the shared layout. There is no environment-based or production-only guard, so local browsing can also load analytics. Replace or remove this integration before reusing the site for another portfolio.
+`src/components/GoogleAnalytics.astro` contains the Google Analytics measurement ID and is included by the shared layout. There is no environment-based or production-only guard, so local browsing can also load analytics. WhatsApp clicks send `click_whatsapp`, the hero and navigation buttons also send `cta_hero` or `cta_nav`, and the Freelancer reviews link sends `click_freelancer`. Replace or remove this integration before reusing the site for another portfolio.
 
 ## Project structure
 
@@ -113,8 +112,8 @@ Public assets are served from the site root: `public/images/cover.png` is availa
 │   │   ├── ui/                # Reusable UI primitives
 │   │   ├── HomeContent.astro  # Page sections shared by both languages
 │   │   ├── HeroCorePanel.tsx  # Interactive orbital service panel
-│   │   ├── GlitchName.astro   # CSS-only name/alias animation
-│   │   └── RoleTypewriter.tsx # Rotating professional roles
+│   │   ├── ServicesSection.astro
+│   │   └── ProcessSection.astro
 │   ├── content/               # Language-keyed portfolio data
 │   ├── i18n/                  # Translated strings and lookup helpers
 │   ├── layouts/               # Shared page shell, metadata, and integrations

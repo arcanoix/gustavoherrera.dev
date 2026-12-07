@@ -70,7 +70,7 @@ const SERVICES: Record<Lang, ServiceNode[]> = {
       id: "cfdi",
       label: "CFDI 4.0",
       stack: "Go · Kubernetes · SAT Compliance",
-      detail: "Mexican electronic billing systems at 300+ TPS scale.",
+      detail: "Mexican electronic billing systems at 300 TPS.",
     },
   ],
   es: [
@@ -124,7 +124,7 @@ const SERVICES: Record<Lang, ServiceNode[]> = {
       id: "cfdi",
       label: "CFDI 4.0",
       stack: "Go · Kubernetes · Cumplimiento SAT",
-      detail: "Facturación electrónica en México escalando a 300+ TPS.",
+      detail: "Facturación electrónica en México a 300 TPS.",
     },
   ],
 }

@@ -1,0 +1,77 @@
+---
+import OfferingGrid from "@/components/OfferingGrid.astro"
+import { useTranslations } from "@/i18n/utils"
+import type { Lang } from "@/i18n/ui"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+const items = [
+  {
+    title: t("process.diagnosis.title"),
+    description: t("process.diagnosis.description"),
+    example: "steps" as const,
+    steps: [
+      t("process.diagnosis.example.map"),
+      t("process.diagnosis.example.identify"),
+      t("process.diagnosis.example.prioritize"),
+    ],
+  },
+  {
+    title: t("process.proposal.title"),
+    description: t("process.proposal.description"),
+    example: "steps" as const,
+    steps: [
+      t("process.proposal.example.scope"),
+      t("process.proposal.example.build"),
+      t("process.proposal.example.team"),
+    ],
+  },
+  {
+    title: t("process.build.title"),
+    description: t("process.build.description"),
+    example: "steps" as const,
+    steps: [
+      t("process.build.example.automate"),
+      t("process.build.example.connect"),
+      t("process.build.example.review"),
+    ],
+  },
+  {
+    title: t("process.measure.title"),
+    description: t("process.measure.description"),
+    example: "monitoring" as const,
+  },
+]
+---
+
+<section
+  id="process"
+  aria-labelledby="process-heading"
+  class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28"
+>
+  <div class="mb-8 max-w-3xl md:mb-10">
+    <p
+      class="mb-3 flex items-center gap-2 text-sm font-semibold text-violet-700 dark:text-violet-300"
+    >
+      <span aria-hidden="true" class="h-px w-6 bg-violet-500"></span>
+      {t("nav.process")}
+    </p>
+    <h2
+      id="process-heading"
+      class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl"
+    >
+      {t("process.headline")}
+    </h2>
+    <p
+      class="mt-4 max-w-prose leading-relaxed text-slate-700 dark:text-slate-300"
+    >
+      {t("process.intro")}
+    </p>
+  </div>
+
+  <OfferingGrid lang={lang} columns="2" items={items} />
+</section>
