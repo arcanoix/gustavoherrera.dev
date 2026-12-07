@@ -72,7 +72,7 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
             href={links.whatsapp}
             target="_blank"
             rel="noreferrer"
-            data-analytics="cta_nav click_whatsapp"
+            data-analytics="click_whatsapp"
             data-placement="nav"
             className="primary-action hidden min-h-11 items-center rounded-xl px-4 text-sm font-semibold xl:inline-flex"
           >
@@ -102,7 +102,7 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
           href={links.whatsapp}
           target="_blank"
           rel="noreferrer"
-          data-analytics="cta_nav click_whatsapp"
+          data-analytics="click_whatsapp"
           data-placement="nav"
           className="primary-action inline-flex min-h-11 w-full items-center justify-center rounded-xl px-4 text-sm font-semibold xl:hidden"
         >

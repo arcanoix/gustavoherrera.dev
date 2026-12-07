@@ -1,19 +1,117 @@
-<!-- Queue the page view immediately, but download gtag only after the browser is idle. -->
+<!-- Queue the page view immediately, but download gtag only after the browser is idle.
+     Custom events stay out of dataLayer until that script has run: commands already
+     queued when gtag.js boots are dropped. Same-tab links wait for event_callback,
+     with a 300 ms cap, then navigate. -->
 <script is:inline>
   window.dataLayer = window.dataLayer || []
   function gtag() {
     dataLayer.push(arguments)
   }
   window.gtag = gtag
+
+  var measurementId = "G-BXJYXSB1XD"
+  var campaignKey = "gh_campaign"
+
+  function cookieValue(name) {
+    var prefix = name + "="
+    var items = document.cookie ? document.cookie.split("; ") : []
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].indexOf(prefix) === 0) {
+        return decodeURIComponent(items[i].substring(prefix.length))
+      }
+    }
+    return ""
+  }
+
+  function setInternalCookie(on) {
+    document.cookie = on
+      ? "gh_internal=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure"
+      : "gh_internal=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/; SameSite=Lax; Secure"
+  }
+
+  var internalParam = ""
+  try {
+    internalParam =
+      new URLSearchParams(window.location.search).get("internal") || ""
+  } catch (e) {}
+  if (internalParam === "1") setInternalCookie(true)
+  else if (internalParam === "0") setInternalCookie(false)
+
+  try {
+    if (!sessionStorage.getItem(campaignKey)) {
+      var utmCampaign = new URLSearchParams(window.location.search).get(
+        "utm_campaign"
+      )
+      if (utmCampaign) sessionStorage.setItem(campaignKey, utmCampaign)
+    }
+  } catch (e) {}
+
+  function campaignValue() {
+    try {
+      return sessionStorage.getItem(campaignKey) || "(none)"
+    } catch (e) {
+      return "(none)"
+    }
+  }
+
   gtag("js", new Date())
-  gtag("config", "G-BXJYXSB1XD")
+  if (cookieValue("gh_internal") === "1") {
+    gtag("config", measurementId, { traffic_type: "internal" })
+  } else {
+    gtag("config", measurementId)
+  }
+
+  var pendingEvents = []
+  var afterFlush = []
+  var analyticsReady = false
+
+  function eventParams(name, placement) {
+    var params = {
+      transport_type: "beacon",
+      placement: placement,
+      page_path: window.location.pathname,
+      campaign: campaignValue(),
+    }
+    if (name === "click_whatsapp") params.intent = "contacto"
+    if (name === "click_diagnostico") params.intent = "diagnostico"
+    if (name === "click_email") params.placement = "contact"
+    if (name === "file_download") {
+      params.placement = "hoja_diagnostico"
+      params.file_name = "hoja-de-diagnostico.pdf"
+    }
+    if (name === "click_freelancer") {
+      delete params.page_path
+      delete params.campaign
+    }
+    return params
+  }
+
+  function flushEvents() {
+    var batch = pendingEvents
+    pendingEvents = []
+    for (var i = 0; i < batch.length; i++) {
+      window.gtag("event", batch[i][0], batch[i][1])
+    }
+    var jobs = afterFlush
+    afterFlush = []
+    for (var j = 0; j < jobs.length; j++) jobs[j]()
+  }
+
+  function markReady() {
+    if (analyticsReady) return
+    analyticsReady = true
+    flushEvents()
+  }
 
   function loadGoogleAnalytics() {
     if (window.__gaLoaded) return
     window.__gaLoaded = true
     var script = document.createElement("script")
     script.async = true
-    script.src = "https://www.googletagmanager.com/gtag/js?id=G-BXJYXSB1XD"
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId
+    script.onload = function () {
+      setTimeout(markReady, 0)
+    }
     document.head.appendChild(script)
   }
 
@@ -25,6 +123,62 @@
     })
   }
 
+  function track(name, placement, navigate) {
+    var params = eventParams(name, placement)
+    if (navigate) {
+      var finished = false
+      var go = function () {
+        if (finished) return
+        finished = true
+        navigate()
+      }
+      params.event_callback = go
+      params.event_timeout = 300
+      setTimeout(go, 300)
+    }
+    if (analyticsReady) {
+      window.gtag("event", name, params)
+      return
+    }
+    pendingEvents.push([name, params])
+    loadGoogleAnalytics()
+  }
+
+  function leavesPage(link, event) {
+    if (event.defaultPrevented || event.button !== 0) return false
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return false
+    if (link.hasAttribute("download")) return false
+    var target = (link.getAttribute("target") || "").toLowerCase()
+    if (target && target !== "_self") return false
+    var href = link.getAttribute("href") || ""
+    if (!href || href.charAt(0) === "#") return false
+    return true
+  }
+
+  function eventName(link) {
+    var raw = link.getAttribute("data-analytics") || ""
+    var name = raw.split(/\s+/)[0]
+    if (
+      name === "click_whatsapp" ||
+      name === "click_email" ||
+      name === "click_freelancer" ||
+      name === "click_diagnostico" ||
+      name === "file_download"
+    ) {
+      return name
+    }
+    var href = link.getAttribute("href") || ""
+    if (href.indexOf("mailto:") === 0) return "click_email"
+    if (
+      href.indexOf("https://wa.me/") === 0 ||
+      href.indexOf("https://api.whatsapp.com/") === 0
+    ) {
+      return "click_whatsapp"
+    }
+    return ""
+  }
+
   document.addEventListener("click", function (event) {
     var target = event.target
     if (!target || !target.closest) return
@@ -34,18 +188,19 @@
     var menu = link.closest("details.nav-menu")
     if (menu) menu.open = false
 
-    var tracked = link.getAttribute("data-analytics")
-    if (!tracked || typeof window.gtag !== "function") return
-    var names = tracked.split(/\s+/)
+    var name = eventName(link)
+    if (!name) return
     var placement = link.getAttribute("data-placement") || ""
-    var linkUrl = link.getAttribute("href") || ""
-    for (var i = 0; i < names.length; i++) {
-      if (!names[i]) continue
-      window.gtag("event", names[i], {
-        placement: placement,
-        link_url: linkUrl,
-      })
+    if (name === "click_email") placement = "contact"
+    var navigate = null
+    if (leavesPage(link, event)) {
+      event.preventDefault()
+      var href = link.href
+      navigate = function () {
+        window.location.assign(href)
+      }
     }
+    track(name, placement, navigate)
   })
 
   document.addEventListener("keydown", function (event) {
@@ -53,4 +208,13 @@
     var openMenus = document.querySelectorAll("details.nav-menu[open]")
     for (var i = 0; i < openMenus.length; i++) openMenus[i].open = false
   })
+
+  window.ghAnalytics = {
+    clickDiagnostico: function (placement) {
+      track("click_diagnostico", placement, null)
+    },
+    fileDownload: function () {
+      track("file_download", "hoja_diagnostico", null)
+    },
+  }
 </script>
