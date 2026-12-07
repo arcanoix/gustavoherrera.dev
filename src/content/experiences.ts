@@ -18,10 +18,10 @@ export const EXPERIENCES = {
   es: [
     {
       date: "Septiembre 2021 - Presente",
-      jobTitle: "AI Engineer",
+      jobTitle: "Ingeniero de IA",
       company: "Tecnofact · Tiempo completo · Remoto",
       description:
-        "Promovido a AI Engineer, desarrollando soluciones basadas en IA para el modelo de negocio de facturación electrónica en México (CFDI 4.0) de Tecnofact mediante Python, arquitecturas RAG, agentes de IA e integración de APIs de LLMs (OpenAI, Anthropic, DeepSeek). Anteriormente lideré la transición al estándar CFDI 4.0, garantizando el cumplimiento fiscal de 120 clientes y reduciendo los errores de validación en un 85%. Diseñé una arquitectura escalable en Kubernetes y nube (300 TPS sin tiempo de inactividad) y construí microservicios con Go, MongoDB y PostgreSQL, mejorando el tiempo de respuesta en un 30%.",
+        "Promovido a ingeniero de IA, desarrollando soluciones basadas en IA para el modelo de negocio de facturación electrónica en México (CFDI 4.0) de Tecnofact mediante Python, arquitecturas RAG, agentes de IA e integración de APIs de LLMs (OpenAI, Anthropic, DeepSeek). Anteriormente lideré la transición al estándar CFDI 4.0, garantizando el cumplimiento fiscal de 120 clientes y reduciendo los errores de validación en un 85%. Diseñé una arquitectura escalable en Kubernetes y nube (300 TPS sin tiempo de inactividad) y construí microservicios con Go, MongoDB y PostgreSQL, mejorando el tiempo de respuesta en un 30%.",
     },
     {
       date: "Enero 2014 - Presente",

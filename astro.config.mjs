@@ -8,7 +8,7 @@ import tailwind from "tailwindcss"
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://gustavoherrera.dev",
+  site: "https://www.gustavoherrera.dev",
   integrations: [react()],
   vite: {
     css: {

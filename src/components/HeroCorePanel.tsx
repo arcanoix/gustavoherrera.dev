@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react"
 import type { Lang } from "@/i18n/ui"
 
 interface HeroCorePanelProps {
@@ -131,6 +137,10 @@ const HeroCorePanel = ({ lang }: HeroCorePanelProps) => {
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([])
   const lineRefs = useRef<(SVGLineElement | null)[]>([])
   const angleRef = useRef(0)
+  const activeIdRef = useRef(activeId)
+  const pausedRef = useRef(isPaused)
+  activeIdRef.current = activeId
+  pausedRef.current = isPaused
 
   const activeNode = nodes.find((n) => n.id === activeId) ?? nodes[0]
 
@@ -155,47 +165,56 @@ const HeroCorePanel = ({ lang }: HeroCorePanelProps) => {
   }
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
+    const stage = stageRef.current
+    if (!stage) return
 
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const mobileQuery = window.matchMedia("(max-width: 639px)")
     let frameId = 0
     let lastTime = performance.now()
+    let onScreen = true
 
-    const positionNodes = (now: number) => {
-      const stage = stageRef.current
-      if (!stage) return
+    const clearInline = () => {
+      stage.classList.remove("is-animating")
+      nodeRefs.current.forEach((btn) => {
+        if (!btn) return
+        btn.style.transform = ""
+        btn.style.opacity = ""
+        btn.style.filter = ""
+        btn.style.zIndex = ""
+      })
+    }
 
-      const dt = (now - lastTime) / 1000
+    const positionNodes = (advance: boolean, now: number) => {
+      const w = stage.clientWidth
+      const h = stage.clientHeight
+      if (!w || !h) return
+
+      const dt = Math.min(0.05, (now - lastTime) / 1000)
       lastTime = now
-
-      if (!prefersReducedMotion && !isPaused) {
+      if (advance && !pausedRef.current) {
         angleRef.current += dt * 0.22
       }
 
-      const w = stage.clientWidth
-      const h = stage.clientHeight
       const cx = w / 2
       const cy = h / 2
       const rx = w * 0.37
       const ry = h * 0.33
 
-      nodes.forEach((_, idx) => {
+      nodes.forEach((node, idx) => {
         const theta = angleRef.current + (idx / nodes.length) * Math.PI * 2
         const x = cx + Math.cos(theta) * rx
         const y = cy + Math.sin(theta) * ry
-
         const btn = nodeRefs.current[idx]
         if (btn) {
-          const depth = prefersReducedMotion ? 1 : (Math.sin(theta) + 1) / 2
+          const depth = (Math.sin(theta) + 1) / 2
           const emphasized =
-            nodes[idx].id === activeId || document.activeElement === btn
-          btn.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${emphasized ? 1 : 0.78 + depth * 0.22})`
+            node.id === activeIdRef.current || document.activeElement === btn
+          const scale = emphasized ? 1 : 0.78 + depth * 0.22
+          btn.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`
           btn.style.opacity = String(emphasized ? 1 : 0.45 + depth * 0.55)
-          btn.style.filter = `blur(${emphasized ? 0 : (1 - depth) * 1.1}px)`
           btn.style.zIndex = String(20 + Math.round(depth * 10))
         }
-
         const line = lineRefs.current[idx]
         if (line) {
           line.setAttribute("x1", String(cx))
@@ -204,15 +223,53 @@ const HeroCorePanel = ({ lang }: HeroCorePanelProps) => {
           line.setAttribute("y2", String(y))
         }
       })
-
-      if (!prefersReducedMotion) {
-        frameId = requestAnimationFrame(positionNodes)
-      }
     }
 
-    frameId = requestAnimationFrame(positionNodes)
-    return () => cancelAnimationFrame(frameId)
-  }, [nodes, isPaused, activeId])
+    const tick = (now: number) => {
+      frameId = requestAnimationFrame(tick)
+      if (document.hidden || !onScreen || now - lastTime < 32) return
+      positionNodes(!reducedQuery.matches, now)
+    }
+
+    const stop = () => {
+      cancelAnimationFrame(frameId)
+    }
+
+    const start = () => {
+      stop()
+      if (mobileQuery.matches || reducedQuery.matches) {
+        clearInline()
+        return
+      }
+      stage.classList.add("is-animating")
+      lastTime = performance.now()
+      positionNodes(false, lastTime)
+      frameId = requestAnimationFrame(tick)
+    }
+
+    const onVisibility = () => {
+      lastTime = performance.now()
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      lastTime = performance.now()
+    })
+    observer.observe(stage)
+    start()
+
+    mobileQuery.addEventListener("change", start)
+    reducedQuery.addEventListener("change", start)
+    document.addEventListener("visibilitychange", onVisibility)
+
+    return () => {
+      stop()
+      observer.disconnect()
+      mobileQuery.removeEventListener("change", start)
+      reducedQuery.removeEventListener("change", start)
+      document.removeEventListener("visibilitychange", onVisibility)
+    }
+  }, [nodes])
 
   return (
     <div
@@ -382,7 +439,13 @@ const HeroCorePanel = ({ lang }: HeroCorePanelProps) => {
               onMouseEnter={() => setActiveId(node.id)}
               onFocus={() => setActiveId(node.id)}
               onClick={() => setActiveId(node.id)}
-              className={`absolute left-0 top-0 z-20 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium will-change-transform transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
+              style={
+                {
+                  "--orbit-x": `${50 + Math.cos((idx / nodes.length) * Math.PI * 2) * 37}%`,
+                  "--orbit-y": `${50 + Math.sin((idx / nodes.length) * Math.PI * 2) * 33}%`,
+                } as CSSProperties
+              }
+              className={`absolute left-0 top-0 z-20 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
                 isActive
                   ? "border-violet-400/60 bg-violet-700 text-white shadow-[0_0_24px_rgba(139,92,246,0.25)]"
                   : "border-violet-300/60 bg-white/90 text-slate-700 hover:border-violet-500/50 hover:text-slate-900 dark:border-white/15 dark:bg-[#1d172e]/75 dark:text-slate-200 dark:hover:text-white"

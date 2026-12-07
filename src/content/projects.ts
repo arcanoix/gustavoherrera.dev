@@ -4,12 +4,11 @@ import { PiLinkSimpleBold } from "react-icons/pi"
 export const PROJECTS = {
   en: [
     {
+      id: "dgcost",
       title: "DgCost",
       description: "DgCost is a simple cost calculation tool for gastronomy.",
-      image: "/images/dgcost.png",
-      imageWidth: 1389,
-      imageHeight: 866,
-      tags: ["1 Star", "0 Fork", "TypeScript", "PLpgSQL", "css"],
+      tags: ["TypeScript", "PLpgSQL", "css"],
+      comingSoon: false,
       links: [
         {
           name: "DgCost Website",
@@ -19,12 +18,11 @@ export const PROJECTS = {
       ],
     },
     {
-      title: "Landing Page DGBakeryCake",
-      description: "Landing page for entrepreneurship Cake Bakery",
-      image: "/images/dgbakerycake.png",
-      imageWidth: 1827,
-      imageHeight: 904,
+      id: "bakery",
+      title: "DGBakeryCake Landing Page",
+      description: "Landing page for Cake Bakery, a pastry business.",
       tags: ["JavaScript", "Next.js"],
+      comingSoon: false,
       links: [
         {
           name: "Preview",
@@ -34,31 +32,23 @@ export const PROJECTS = {
       ],
     },
     {
+      id: "fogonia",
       title: "FogonIA SaaS Restaurant Management",
       description:
-        " FogonIA is a SaaS restaurant management system that helps restaurants manage their operations more efficiently.",
-      image: "/images/fogonia.png",
-      imageWidth: 1340,
-      imageHeight: 826,
+        "FogonIA is a SaaS restaurant management system that helps restaurants run their operations more efficiently.",
       tags: ["JavaScript", "Next.js"],
-      links: [
-        {
-          name: "Preview",
-          url: "https://www.contar.online/",
-          icon: PiLinkSimpleBold,
-        },
-      ],
+      comingSoon: true,
+      links: [],
     },
   ],
   es: [
     {
+      id: "dgcost",
       title: "DgCost",
       description:
         "DgCost es una herramienta sencilla de cálculo de costos para el mundo de la gastronomía.",
-      image: "/images/dgcost.png",
-      imageWidth: 1389,
-      imageHeight: 866,
-      tags: ["1 Estrella", "0 Forks", "TypeScript", "PLpgSQL", "css"],
+      tags: ["TypeScript", "PLpgSQL", "css"],
+      comingSoon: false,
       links: [
         {
           name: "Sitio web de DgCost",
@@ -68,13 +58,12 @@ export const PROJECTS = {
       ],
     },
     {
-      title: "Landing Page DGBakeryCake",
+      id: "bakery",
+      title: "Sitio web de DGBakeryCake",
       description:
-        "Landing page para el emprendimiento de repostería Cake Bakery",
-      image: "/images/dgbakerycake.png",
-      imageWidth: 1827,
-      imageHeight: 904,
+        "Página de presentación para Cake Bakery, un emprendimiento de repostería.",
       tags: ["JavaScript", "Next.js"],
+      comingSoon: false,
       links: [
         {
           name: "Vista previa",
@@ -84,20 +73,13 @@ export const PROJECTS = {
       ],
     },
     {
-      title: "FogonIA SaaS Restaurant Management",
+      id: "fogonia",
+      title: "FogonIA, SaaS de gestión para restaurantes",
       description:
-        " FogonIA es un sistema SaaS de gestión de restaurantes que ayuda a administrar sus operaciones de manera más eficiente.",
-      image: "/images/fogonia.png",
-      imageWidth: 1340,
-      imageHeight: 826,
+        "FogonIA es un sistema SaaS de gestión de restaurantes que ayuda a administrar las operaciones de forma más eficiente.",
       tags: ["JavaScript", "Next.js"],
-      links: [
-        {
-          name: "Vista previa",
-          url: "https://www.contar.online/",
-          icon: PiLinkSimpleBold,
-        },
-      ],
+      comingSoon: true,
+      links: [],
     },
   ],
 }

@@ -1,34 +1,58 @@
 import { useEffect, useState } from "react"
+import type { Lang } from "@/i18n/ui"
 
-const ROLES = [
-  "AI Engineer.",
-  "FullStack Developer.",
-  "Backend Developer.",
-  "Frontend Developer.",
-  "Mobile Developer.",
-]
+const ROLES: Record<Lang, string[]> = {
+  en: [
+    "AI Engineer.",
+    "FullStack Developer.",
+    "Backend Developer.",
+    "Frontend Developer.",
+    "Mobile Developer.",
+  ],
+  es: [
+    "Ingeniero de IA.",
+    "Desarrollador fullstack.",
+    "Desarrollador backend.",
+    "Desarrollador frontend.",
+    "Desarrollador móvil.",
+  ],
+}
 
-const RoleTypewriter = () => {
+const listRoles = (roles: string[], lang: Lang) => {
+  const clean = roles.map((role) => role.replace(/\.$/, ""))
+  if (clean.length < 2) return clean[0] ?? ""
+  const last = clean[clean.length - 1]
+  const head = clean.slice(0, -1).join(", ")
+  return lang === "es" ? `${head} y ${last}` : `${head}, and ${last}`
+}
+
+interface RoleTypewriterProps {
+  lang?: Lang
+}
+
+const RoleTypewriter = ({ lang = "en" }: RoleTypewriterProps) => {
+  const roles = ROLES[lang]
   const [roleIndex, setRoleIndex] = useState(0)
-  const [displayText, setDisplayText] = useState(ROLES[0])
+  const [displayText, setDisplayText] = useState(roles[0])
   const [isDeleting, setIsDeleting] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)")
     setReducedMotion(media.matches)
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches)
+    const onChange = (event: MediaQueryListEvent) =>
+      setReducedMotion(event.matches)
     media.addEventListener("change", onChange)
     return () => media.removeEventListener("change", onChange)
   }, [])
 
   useEffect(() => {
     if (reducedMotion) {
-      setDisplayText(ROLES[0])
+      setDisplayText(roles[0])
       return
     }
 
-    const currentRole = ROLES[roleIndex]
+    const currentRole = roles[roleIndex]
     let timeoutId: ReturnType<typeof setTimeout>
 
     if (!isDeleting && displayText === currentRole) {
@@ -36,7 +60,7 @@ const RoleTypewriter = () => {
     } else if (isDeleting && displayText === "") {
       timeoutId = setTimeout(() => {
         setIsDeleting(false)
-        setRoleIndex((prev) => (prev + 1) % ROLES.length)
+        setRoleIndex((prev) => (prev + 1) % roles.length)
       }, 280)
     } else {
       const nextLength = isDeleting
@@ -50,11 +74,11 @@ const RoleTypewriter = () => {
     }
 
     return () => clearTimeout(timeoutId)
-  }, [displayText, isDeleting, roleIndex, reducedMotion])
+  }, [displayText, isDeleting, roleIndex, reducedMotion, roles])
 
   return (
     <span className="inline-flex items-baseline">
-      <span className="sr-only">AI Engineer</span>
+      <span className="sr-only">{listRoles(roles, lang)}</span>
       <span aria-hidden="true">{displayText}</span>
       {!reducedMotion && (
         <span

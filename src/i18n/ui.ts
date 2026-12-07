@@ -17,7 +17,13 @@ export const ui = {
       "AI Engineer & Senior Fullstack Developer with 15+ years building scalable web applications, APIs, and AI-powered solutions with Python, RAG, and AI agents. Available for remote work.",
     "meta.ogDescription":
       "AI Engineer & Senior Fullstack Developer with 15+ years building scalable systems, RAG architectures, AI agents, and REST APIs.",
-    "nav.switchTo": "Switch to Spanish",
+    "meta.imageAlt":
+      "Gustavo Herrera, AI Engineer and Senior Fullstack Developer",
+    "theme.toDark": "Switch to dark mode",
+    "theme.toLight": "Switch to light mode",
+    "projects.comingSoon": "Coming soon",
+    "projects.screenshot": "Screenshot of",
+    "nav.switchTo": "ES, switch to Spanish",
     "nav.services": "Services",
     "nav.projects": "Projects",
     "nav.skills": "Skills",
@@ -92,10 +98,16 @@ export const ui = {
   es: {
     "meta.title": "Gustavo Herrera | Ingeniero de IA y Desarrollador Fullstack",
     "meta.description":
-      "AI Engineer y Desarrollador Fullstack Senior con más de 15 años construyendo aplicaciones web escalables, APIs y soluciones con IA usando Python, RAG y agentes de IA. Disponible para trabajo remoto.",
+      "Ingeniero de IA y desarrollador fullstack senior con más de 15 años construyendo aplicaciones web escalables, APIs y soluciones con inteligencia artificial usando Python, RAG y agentes de IA. Disponible para trabajo remoto.",
     "meta.ogDescription":
-      "AI Engineer y Desarrollador Fullstack Senior con más de 15 años construyendo sistemas escalables, arquitecturas RAG, agentes de IA y APIs REST.",
-    "nav.switchTo": "Cambiar a inglés",
+      "Ingeniero de IA y desarrollador fullstack senior con más de 15 años construyendo sistemas escalables, arquitecturas RAG, agentes de IA y APIs REST.",
+    "meta.imageAlt":
+      "Gustavo Herrera, ingeniero de IA y desarrollador fullstack senior",
+    "theme.toDark": "Cambiar a modo oscuro",
+    "theme.toLight": "Cambiar a modo claro",
+    "projects.comingSoon": "Próximamente",
+    "projects.screenshot": "Captura de",
+    "nav.switchTo": "EN, cambiar a inglés",
     "nav.services": "Servicios",
     "nav.projects": "Proyectos",
     "nav.skills": "Habilidades",
@@ -105,12 +117,12 @@ export const ui = {
     "experience.current": "Actual",
     "about.locationLabel": "Ubicación",
     "about.focusLabel": "Enfoque",
-    "about.focusValue": "AI Engineering y Backend",
+    "about.focusValue": "Ingeniería de IA y backend",
     "about.sinceLabel": "Programando desde",
     loading: "Cargando...",
-    "hero.role": "AI Engineer",
+    "hero.role": "Ingeniero de IA",
     "hero.description":
-      "AI Engineer y Desarrollador Fullstack Senior con más de 15 años de experiencia. Construyendo sistemas RAG, agentes de IA y plataformas escalables con Python, LLMs (OpenAI, Anthropic, DeepSeek), Laravel y React.",
+      "Ingeniero de IA y desarrollador fullstack senior con más de 15 años de experiencia. Construyo sistemas RAG, agentes de IA y plataformas escalables con Python, modelos de lenguaje (OpenAI, Anthropic, DeepSeek), Laravel y React.",
     "hero.location": "Venezuela · Remoto",
     "hero.hireMe": "Contrátame",
     "hero.viewProjects": "Ver proyectos",
@@ -161,7 +173,7 @@ export const ui = {
     "section.contact": "Contacto",
     "about.p1Start": "Soy",
     "about.p1End":
-      ", AI Engineer y Desarrollador Fullstack Senior de Venezuela con más de 15 años de experiencia construyendo sistemas de software y automatizando procesos de negocio.",
+      ", ingeniero de IA y desarrollador fullstack senior de Venezuela con más de 15 años de experiencia construyendo sistemas de software y automatizando procesos de negocio.",
     "about.p2":
       "Actualmente enfocado en ingeniería de IA con Python: diseñando arquitecturas RAG, construyendo agentes de IA e integrando APIs de OpenAI, Anthropic y DeepSeek para flujos de facturación electrónica (CFDI 4.0). También cuento con amplia experiencia en backend con Laravel, Go y APIs REST escalables, y en frontend con React, Vue.js, Next.js y Astro.",
     "about.p3":

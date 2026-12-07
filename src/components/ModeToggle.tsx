@@ -1,52 +1,33 @@
-import { useState, useEffect } from "react"
 import { Moon, Sun } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+interface ModeToggleProps {
+  labelToDark: string
+  labelToLight: string
+}
 
-export function ModeToggle() {
-  const [theme, setThemeState] = useState<"light" | "dark" | "system">(
-    "light"
-  )
-
+export function ModeToggle({ labelToDark, labelToLight }: ModeToggleProps) {
   const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    setThemeState(newTheme);
-    localStorage.setItem("theme", newTheme);
-    localStorage.setItem("theme-time", Date.now().toString());
+    const next = document.documentElement.classList.contains("dark")
+      ? "light"
+      : "dark"
+    document.documentElement.classList.toggle("dark", next === "dark")
+    try {
+      localStorage.setItem("theme", next)
+    } catch {
+      /* Storage can be blocked in private mode; the class still updates. */
+    }
   }
 
-  useEffect(() => {
-    const isDarkMode = document.documentElement.classList.contains("dark")
-    setThemeState(isDarkMode ? "dark" : "light")
-  }, [])
-
-  useEffect(() => {
-    const isDark = theme === "dark" 
-
-    if(theme === "dark")
-    {
-      document.documentElement.classList.add("dark")
-    }
-    else
-    {
-      document.documentElement.classList.remove("dark")
-    }
-
-    document.documentElement.classList[isDark ? "add" : "remove"]("dark")
-  }, [theme])
-
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      className="rounded-full"
+    <button
+      type="button"
       onClick={toggleTheme}
+      className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-white/10 dark:bg-transparent dark:text-slate-100 dark:hover:bg-white/5"
     >
-      {theme === "light" ? (
-        <Moon className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      ) : (
-        <Sun className="h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-      )}
-    </Button>
+      <Sun className="hidden h-5 w-5 dark:block" aria-hidden="true" />
+      <Moon className="h-5 w-5 dark:hidden" aria-hidden="true" />
+      <span className="theme-name theme-name-to-dark">{labelToDark}</span>
+      <span className="theme-name theme-name-to-light">{labelToLight}</span>
+    </button>
   )
 }
