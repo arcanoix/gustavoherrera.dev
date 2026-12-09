@@ -3,8 +3,9 @@ import { getImage } from "astro:assets"
 import type { ImageMetadata } from "astro"
 import dgcost from "@/assets/projects/dgcost.png"
 import fogonia from "@/assets/projects/fogonia.png"
-import CaseStudiesHarness from "@/components/variants/CaseStudiesHarness"
-import type { ProjectItem } from "@/components/variants/types"
+import CaseStudiesAccordion, {
+  type ProjectShowcaseItem,
+} from "@/components/CaseStudiesAccordion"
 import { PROJECTS } from "@/content/projects"
 import { useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
@@ -53,43 +54,25 @@ const tecnofactFigures =
         { value: "300 TPS", label: "CFDI 4.0" },
       ]
 
-const highlights: Record<string, Record<Lang, string>> = {
-  tecnofact: {
-    en: "120 clients · 300 TPS",
-    es: "120 clientes · 300 TPS",
-  },
-  dgcost: {
-    en: "dgcost.online",
-    es: "dgcost.online",
-  },
-  fogonia: {
-    en: "SaaS · Next.js",
-    es: "SaaS · Next.js",
-  },
-}
-
-const projectItems: ProjectItem[] = projects.map((project) => ({
+const projectItems: ProjectShowcaseItem[] = projects.map((project) => ({
   ...project,
   image: images[project.id as keyof typeof images],
   screenshotAlt: `${t("cases.screenshot")} ${project.title}`,
-  highlight: highlights[project.id]?.[lang] ?? project.tags[0] ?? "",
 }))
 
 const labels = {
   problem: t("cases.problem"),
-  solution: t("cases.solution"),
   result: t("cases.result"),
   inDevelopment: t("cases.inDevelopment"),
   publishedResults: t("cases.publishedResults"),
-  openCase: lang === "es" ? "Ver caso" : "View case",
-  closeCase: lang === "es" ? "Cerrar" : "Close",
+  viewCase: t("cases.viewCase"),
+  closeCase: t("cases.closeCase"),
 }
 ---
 
-<CaseStudiesHarness
-  lang={lang}
+<CaseStudiesAccordion
   projects={projectItems}
   tecnofactFigures={tecnofactFigures}
   labels={labels}
-  client:load
+  client:idle
 />

@@ -4,6 +4,7 @@ export const PROJECTS = {
       id: "tecnofact",
       title: "Tecnofact CFDI 4.0",
       inDevelopment: false,
+      highlight: "120 clients · 300 TPS",
       problem:
         "Electronic billing for Tecnofact's clients had to meet the CFDI 4.0 standard.",
       solution:
@@ -16,6 +17,7 @@ export const PROJECTS = {
       id: "dgcost",
       title: "DgCost",
       inDevelopment: false,
+      highlight: "dgcost.online",
       problem: "A simple way to calculate costs in gastronomy.",
       solution: "DgCost is a simple cost-calculation tool for gastronomy.",
       result:
@@ -32,6 +34,7 @@ export const PROJECTS = {
       id: "fogonia",
       title: "FogonIA",
       inDevelopment: true,
+      highlight: "SaaS · Next.js",
       problem: "Restaurant operations managed from one system.",
       solution:
         "FogonIA is a SaaS restaurant management system meant to help restaurants run their operations more efficiently.",
@@ -45,6 +48,7 @@ export const PROJECTS = {
       id: "tecnofact",
       title: "Tecnofact CFDI 4.0",
       inDevelopment: false,
+      highlight: "120 clientes · 300 TPS",
       problem:
         "La facturación electrónica de los clientes de Tecnofact tenía que cumplir el estándar CFDI 4.0.",
       solution:
@@ -58,6 +62,7 @@ export const PROJECTS = {
       id: "dgcost",
       title: "DgCost",
       inDevelopment: false,
+      highlight: "dgcost.online",
       problem: "Calcular costos de forma sencilla en gastronomía.",
       solution:
         "DgCost es una herramienta sencilla de cálculo de costos para gastronomía.",
@@ -75,6 +80,7 @@ export const PROJECTS = {
       id: "fogonia",
       title: "FogonIA",
       inDevelopment: true,
+      highlight: "SaaS · Next.js",
       problem:
         "La operación de un restaurante, llevada desde un sistema de gestión.",
       solution:
