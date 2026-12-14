@@ -1,0 +1,93 @@
+---
+import { render } from "astro:content"
+import Layout from "@/layouts/Layout.astro"
+import SiteFooter from "@/components/SiteFooter.astro"
+import FaqList from "@/components/FaqList.astro"
+import ScrollTable from "@/components/ScrollTable.astro"
+import { formatLongDate, isoDay, publishedServices } from "@/lib/consulting"
+import { serviceJsonLd } from "@/lib/jsonld"
+import "@/styles/globals.css"
+
+export async function getStaticPaths() {
+  const services = await publishedServices()
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { id: service.id },
+  }))
+}
+
+const { id } = Astro.props
+const service = (await publishedServices()).find((entry) => entry.id === id)
+if (!service) throw new Error(`Servicio no encontrado: ${id}`)
+if (!Astro.site) throw new Error("Astro.site no está configurado")
+const { Content } = await render(service)
+const path = `/es/servicios/${service.id}`
+const jsonLd = serviceJsonLd(Astro.site, service, path)
+---
+
+<Layout
+  lang="es"
+  title={service.data.metaTitle}
+  description={service.data.description}
+  canonicalPath={path}
+  alternates={[]}
+  localeAlternate={false}
+  jsonLd={jsonLd}
+>
+  <main class="mx-auto max-w-3xl px-4 pb-20 pt-40 sm:px-6 md:pt-36">
+    <p class="text-sm font-semibold text-violet-700 dark:text-violet-300">
+      <a href="/es/servicios" class="underline-offset-4 hover:underline"
+        >Servicios</a
+      >
+    </p>
+    <h1
+      class="mt-3 text-3xl font-semibold tracking-tight text-balance text-slate-900 dark:text-white md:text-4xl"
+    >
+      {service.data.title}
+    </h1>
+    <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
+      Actualizado el
+      <time datetime={isoDay(service.data.updatedDate)}>
+        {formatLongDate(service.data.updatedDate)}
+      </time>
+    </p>
+    <p class="mt-6 text-lg leading-relaxed text-slate-800 dark:text-slate-200">
+      {service.data.resumen}
+    </p>
+
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <section aria-labelledby="incluye-heading">
+        <h2
+          id="incluye-heading"
+          class="text-xl font-semibold text-slate-900 dark:text-white"
+        >
+          Qué incluye
+        </h2>
+        <ul
+          class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-slate-700 dark:text-slate-300"
+        >
+          {service.data.incluye.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="no-incluye-heading">
+        <h2
+          id="no-incluye-heading"
+          class="text-xl font-semibold text-slate-900 dark:text-white"
+        >
+          Qué no incluye
+        </h2>
+        <ul
+          class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-slate-700 dark:text-slate-300"
+        >
+          {service.data.noIncluye.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    </div>
+
+    <div class="content-prose mt-10">
+      <Content components={{ table: ScrollTable }} />
+    </div>
+    <FaqList faqs={service.data.faqs} />
+  </main>
+  <SiteFooter lang="es" />
+</Layout>

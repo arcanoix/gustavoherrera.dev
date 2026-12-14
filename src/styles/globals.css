@@ -512,3 +512,113 @@ html:not(.dark) .theme-name-to-light {
     transform: none !important;
   }
 }
+
+.content-prose {
+  color: rgb(51 65 85);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.dark .content-prose {
+  color: rgb(203 213 225);
+}
+
+.content-prose h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgb(15 23 42);
+}
+
+.dark .content-prose h2 {
+  color: white;
+}
+
+.content-prose h3 {
+  margin-top: 1.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: rgb(15 23 42);
+}
+
+.dark .content-prose h3 {
+  color: white;
+}
+
+.content-prose p,
+.content-prose ul,
+.content-prose ol {
+  margin-top: 0.9rem;
+}
+
+.content-prose ul,
+.content-prose ol {
+  padding-left: 1.25rem;
+}
+
+.content-prose ul {
+  list-style: disc;
+}
+
+.content-prose ol {
+  list-style: decimal;
+}
+
+.content-prose li + li {
+  margin-top: 0.35rem;
+}
+
+.content-prose a {
+  color: rgb(91 33 182);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .content-prose a {
+  color: rgb(196 181 253);
+}
+
+.content-prose strong {
+  font-weight: 600;
+  color: rgb(15 23 42);
+}
+
+.dark .content-prose strong {
+  color: white;
+}
+
+.table-scroll {
+  max-width: 100%;
+  margin-top: 1.25rem;
+  overflow-x: auto;
+}
+
+.table-scroll table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.table-scroll th,
+.table-scroll td {
+  border-bottom: 1px solid rgb(221 214 254);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dark .table-scroll th,
+.dark .table-scroll td {
+  border-bottom-color: rgb(76 29 149 / 0.45);
+}
+
+.table-scroll th {
+  font-weight: 600;
+  color: rgb(15 23 42);
+}
+
+.dark .table-scroll th {
+  color: white;
+}

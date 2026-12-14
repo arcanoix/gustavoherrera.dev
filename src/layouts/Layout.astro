@@ -20,6 +20,9 @@ interface Props {
   alternates?: Alternate[]
   robots?: string
   languageHref?: string
+  ogType?: "website" | "article"
+  localeAlternate?: boolean
+  jsonLd?: string
 }
 
 const { lang = defaultLang } = Astro.props
@@ -36,7 +39,9 @@ const alternates = Astro.props.alternates ?? [
   { hreflang: "es", path: localePaths.es },
   { hreflang: "x-default", path: localePaths[defaultLang] },
 ]
-const { robots } = Astro.props
+const { robots, jsonLd } = Astro.props
+const ogType = Astro.props.ogType ?? "website"
+const localeAlternate = Astro.props.localeAlternate ?? true
 const ogImage = new URL(
   lang === "es" ? "/images/og-es.jpg" : "/images/og.jpg",
   Astro.site
@@ -94,13 +99,17 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
         />
       ))
     }
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
-    <meta
-      property="og:locale:alternate"
-      content={lang === "es" ? "en_US" : "es_ES"}
-    />
+    {
+      localeAlternate && (
+        <meta
+          property="og:locale:alternate"
+          content={lang === "es" ? "en_US" : "es_ES"}
+        />
+      )
+    }
     <meta property="og:title" content={title} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonical.href} />
@@ -118,6 +127,7 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
     <meta name="twitter:image:alt" content={imageAlt} />
     <GoogleAnalytics />
     <script type="application/ld+json" set:html={personJson} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body
     class="bg-slate-50 text-slate-900 dark:bg-[#050507] dark:text-slate-100 antialiased selection:bg-violet-200 selection:text-violet-950 dark:selection:bg-violet-500/30 dark:selection:text-violet-100"

@@ -1,5 +1,6 @@
 import { Languages, Menu } from "lucide-react"
 import { links } from "@/content/profile"
+import { diagnosisHref, diagnosisLabel } from "@/lib/diagnosis"
 import { ModeToggle } from "./ModeToggle"
 import { localePaths, type Lang } from "@/i18n/ui"
 import { useTranslations } from "@/i18n/utils"
@@ -16,7 +17,11 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
   const altLangLabel = lang === "en" ? "ES" : "EN"
 
   const navLinks = [
-    { href: `${home}#services`, label: t("nav.services") },
+    {
+      href: lang === "es" ? "/es/servicios" : `${home}#services`,
+      label: t("nav.services"),
+    },
+    ...(lang === "es" ? [{ href: "/es/blog", label: t("nav.blog") }] : []),
     { href: `${home}#cases`, label: t("nav.cases") },
     { href: `${home}#process`, label: t("nav.process") },
     { href: `${home}#about`, label: t("nav.about") },
@@ -68,6 +73,19 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
             labelToDark={t("theme.toDark")}
             labelToLight={t("theme.toLight")}
           />
+          {lang === "es" && (
+            <a
+              href={diagnosisHref.generic}
+              target="_blank"
+              rel="noreferrer"
+              data-analytics="click_diagnostico"
+              data-placement="nav"
+              className="primary-action hidden min-h-11 items-center rounded-xl px-4 text-sm font-semibold xl:inline-flex"
+            >
+              {diagnosisLabel}
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          )}
           <a
             href={links.whatsapp}
             target="_blank"
@@ -98,6 +116,19 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
           </details>
         </div>
 
+        {lang === "es" && (
+          <a
+            href={diagnosisHref.generic}
+            target="_blank"
+            rel="noreferrer"
+            data-analytics="click_diagnostico"
+            data-placement="nav"
+            className="primary-action inline-flex min-h-11 w-full items-center justify-center rounded-xl px-4 text-center text-sm font-semibold xl:hidden"
+          >
+            {diagnosisLabel}
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        )}
         <a
           href={links.whatsapp}
           target="_blank"

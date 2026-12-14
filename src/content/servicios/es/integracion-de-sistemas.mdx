@@ -1,0 +1,99 @@
+---
+title: "Integración de sistemas: que pedidos, facturas y reportes dejen de capturarse dos veces"
+metaTitle: "Integración de sistemas para empresas: WhatsApp, ERP, APIs"
+description: "Conectamos WhatsApp, ERP, facturación, bases de datos y APIs para que los datos viajen solos. Diagnóstico gratis, validación en cada paso y alertas."
+lang: es
+order: 3
+resumen: "Conectamos los sistemas que tu empresa ya usa, como WhatsApp, ERP, facturación, inventario y bases de datos, para que los datos viajen sin volver a teclearse. Diseñamos validación, reintentos y alertas en cada conexión. Empezamos con un diagnóstico gratis de 15 minutos que dice qué es viable con tus sistemas actuales."
+serviceType: "Integración de sistemas de software y APIs"
+incluye:
+  - "Diagnóstico y propuesta con el alcance escrito: qué sistemas se conectan y qué datos viajan"
+  - "Conexiones por API, base de datos o archivos, y software a medida cuando hace falta, para que tu equipo venda más sin retrabajar datos"
+  - "Validación de datos, reintentos y cola de errores revisable"
+  - "Alertas y registros para saber qué pasó con cada pedido o factura"
+  - "Entorno de pruebas y revisión contigo antes de pasar a producción"
+  - "Soporte técnico, documentación y entrega del código, que queda 100 % a tu nombre"
+noIncluye:
+  - "Reemplazar tus sistemas actuales, salvo que lo acordemos como otro proyecto"
+  - "Saltarnos los controles de un sistema o del proveedor para forzar una conexión"
+  - "Definir por ti las reglas fiscales: se validan con tu contador"
+faqs:
+  - q: "¿Qué significa integrar sistemas?"
+    a: "Significa que los datos pasen de un programa a otro sin que alguien los vuelva a escribir. Por ejemplo, que un pedido recibido por WhatsApp aparezca en tu sistema, genere la factura y quede en contabilidad."
+  - q: "¿Pueden integrar sistemas antiguos o hechos a medida?"
+    a: "Muchas veces sí. Si no hay API, evaluamos conectar por la base de datos, por archivos exportados o con una capa intermedia. El diagnóstico dice qué es viable y qué riesgos tiene cada opción."
+  - q: "¿Cómo evitan duplicar o perder datos?"
+    a: "Validamos cada dato antes de enviarlo, reintentamos con control y damos a cada operación una identidad única para que un pedido no genere dos facturas. Lo que falla va a una cola de errores que una persona puede revisar."
+  - q: "¿Se puede conectar WhatsApp con mi sistema de pedidos?"
+    a: "Sí, usando la API oficial de WhatsApp Business, que tiene reglas sobre consentimiento, plantillas y atención humana. Revisamos contigo qué casos se automatizan y cuáles pasan a una persona."
+  - q: "¿Cómo se protegen las credenciales y los datos al conectar sistemas?"
+    a: "Las claves se guardan fuera del código, con permisos mínimos y rotación. Cada conexión usa su propia cuenta, el tráfico va cifrado y en los registros evitamos datos personales."
+  - q: "¿Qué pasa con la facturación electrónica?"
+    a: "Depende de la norma de cada país y de lo que exija su autoridad tributaria. Antes de automatizar la emisión, validamos las reglas con tu contador, y al inicio una persona aprueba lo que se emite."
+  - q: "¿De quién es el código?"
+    a: "El código que construimos para ti te pertenece por completo. Te lo entregamos con la documentación para que tu equipo pueda mantenerlo. Las licencias de herramientas de terceros siguen siendo de esos proveedores: te las recomendamos y las contratas tú."
+  - q: "¿Cuánto cuesta y cuánto tarda?"
+    a: "Depende de cuántos sistemas hay y de cómo se pueden conectar, por eso no manejamos lista de precios. Empezamos con un diagnóstico gratis de 15 minutos o una llamada y luego te entregamos una propuesta con alcance, plazo y precio."
+updatedDate: 2026-12-07
+---
+
+## Qué problemas resolvemos
+
+- Pedidos que llegan por WhatsApp o correo y alguien los pasa a mano al sistema.
+- Datos distintos en cada sistema: el inventario de la tienda no coincide con el del almacén.
+- Facturación y contabilidad desconectadas, con conciliaciones manuales a fin de mes.
+- Reportes que se arman exportando y pegando archivos.
+- Cambios que hay que hacer en tres sitios, y que a veces se hacen en dos.
+
+## Cómo trabajamos
+
+### 1. Diagnóstico
+En 15 minutos, sin costo, hacemos un inventario de tus sistemas: qué datos guarda cada uno, cuál es la fuente de verdad, qué admite (API, base de datos, exportación) y qué se captura dos veces hoy. Con eso se decide qué conexión va primero, usando la matriz de [¿Qué automatizar primero?](/es/blog/que-automatizar-primero).
+
+### 2. Propuesta
+Te dejamos por escrito el alcance: qué sistemas se conectan, qué software a medida se construye, qué datos viajan, en qué formato, cómo ayuda a tu equipo a vender más, qué pasa cuando algo falla y quién revisa los errores. También las etapas, los plazos y el precio para ese alcance.
+
+### 3. Implementación
+Construimos e integramos las conexiones, y el software a medida que haga falta, en un entorno de pruebas, con datos de ejemplo, y las revisamos contigo antes de ponerlas en producción. Cada conexión valida lo que recibe, reintenta con control y registra lo que hace.
+
+### 4. Soporte
+Incluimos soporte técnico: seguimos el funcionamiento con registros y alertas, atendemos la cola de errores y ajustamos cuando uno de los sistemas cambia, algo habitual cuando un proveedor actualiza su API.
+
+## Escenarios típicos
+
+Son ejemplos frecuentes en la región, descritos como casos de uso y no como resultados de clientes.
+
+- **Pedido → sistema → factura → contabilidad.** El pedido confirmado crea el registro, prepara la factura y deja el asiento listo. Con facturación electrónica, las reglas dependen de cada país: se validan con tu contador y una persona aprueba lo que se emite al principio.
+- **WhatsApp ↔ pedidos.** Los datos del pedido pasan al sistema y el cliente recibe la confirmación. La API oficial de WhatsApp Business permite automatizar respuestas dentro de la ventana de atención de 24 horas y exige una vía clara para pasar con una persona; para escribir primero se usan plantillas aprobadas, y solo a quien dio su consentimiento ([política de WhatsApp Business](https://whatsappbusiness.com/policy/), [mensajes de servicio](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages)).
+- **Inventario sincronizado.** Las ventas descuentan existencias en todos los canales y se avisa cuando algo baja de su mínimo.
+- **Reportes consolidados.** Ventas, cobranza o producción de varias fuentes llegan a un solo informe, con las definiciones de cada cifra escritas.
+
+## Seguridad: lo que diseñamos en cada conexión
+
+- **Credenciales:** claves, tokens y contraseñas de bases de datos van en un gestor de secretos o en variables de entorno, nunca en el código, el repositorio, el chat ni capturas de pantalla. Se rotan.
+- **Permisos mínimos:** cada integración usa una cuenta propia con acceso solo a lo que necesita. Un usuario de base de datos de solo lectura cuando basta con leer.
+- **Datos en tránsito y en reposo:** conexiones cifradas, y los datos personales fuera de los registros o enmascarados.
+- **Validación de entradas:** todo dato que llega de otro sistema, de un cliente o de un mensaje se valida antes de usarse. Esto protege contra datos mal formados y contra inyecciones.
+- **Operaciones idempotentes:** repetir una operación no debe duplicar el efecto (dos facturas, dos descuentos de inventario).
+- **Respaldos y pruebas antes de migrar datos:** nada se mueve sin copia y sin ensayo en un entorno de prueba.
+- **Trazabilidad:** cada operación queda registrada con su resultado, para saber qué pasó y por qué.
+
+## Cómo cotizamos
+
+No hay lista de precios. Primero hacemos el diagnóstico de 15 minutos o la llamada, sin costo. Después te entregamos una propuesta con el alcance, las etapas, el plazo y el precio para tu caso, y tú decides si seguimos.
+
+## De quién es el código
+
+El código de las integraciones y del software a medida que construimos para ti queda 100 % a tu nombre. Te lo entregamos con la documentación. Las licencias de herramientas de terceros las contratas tú; nosotros te recomendamos cuáles usar.
+
+## Quiénes somos
+
+Desarrollamos software e integraciones y hemos trabajado con más de 120 clientes desde 2005. Trabajamos con Python, Go, Node.js, PHP y Laravel, APIs REST, bases de datos como PostgreSQL y MySQL, y herramientas de DevOps como Docker y Kubernetes. Atendemos empresas de Venezuela y Latinoamérica, y también de Europa. Gustavo Herrera lidera la práctica.
+
+## Empieza por un diagnóstico gratis de 15 minutos
+
+Cuéntanos qué sistemas usas y dónde se repite la captura de datos. Te decimos qué se puede conectar y por dónde empezar.
+
+[Diagnóstico gratis: escríbenos por WhatsApp](https://wa.me/584121367894?text=Hola%2C%20quiero%20un%20diagn%C3%B3stico%20gratis%20de%20integraci%C3%B3n%20de%20sistemas) · Teléfono: +58 412 1367894 · También puedes pedir una llamada por el mismo número.
+
+Relacionado: [Automatización con IA](/es/servicios/automatizacion-con-ia) · [Agentes de IA](/es/servicios/agentes-de-ia)

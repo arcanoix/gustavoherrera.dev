@@ -60,6 +60,36 @@ const items = [
       <p class="max-w-prose leading-relaxed text-slate-700 dark:text-slate-300">
         {t("services.intro")}
       </p>
+      {
+        lang === "es" && (
+          <ul class="mt-4 grid gap-1">
+            <li>
+              <a
+                href="/es/servicios/automatizacion-con-ia"
+                class="inline-flex min-h-11 items-center text-sm font-semibold text-violet-800 underline-offset-4 hover:underline dark:text-violet-300"
+              >
+                Servicio de automatización con IA
+              </a>
+            </li>
+            <li>
+              <a
+                href="/es/servicios/agentes-de-ia"
+                class="inline-flex min-h-11 items-center text-sm font-semibold text-violet-800 underline-offset-4 hover:underline dark:text-violet-300"
+              >
+                Servicio de agentes de IA
+              </a>
+            </li>
+            <li>
+              <a
+                href="/es/servicios/integracion-de-sistemas"
+                class="inline-flex min-h-11 items-center text-sm font-semibold text-violet-800 underline-offset-4 hover:underline dark:text-violet-300"
+              >
+                Servicio de integración de sistemas
+              </a>
+            </li>
+          </ul>
+        )
+      }
       <a
         href={links.whatsapp}
         target="_blank"

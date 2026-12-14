@@ -1,0 +1,12 @@
+---
+const props = Astro.props
+---
+
+<div
+  class="table-scroll"
+  tabindex="0"
+  role="region"
+  aria-label="Tabla con desplazamiento horizontal"
+>
+  <table {...props}><slot /></table>
+</div>

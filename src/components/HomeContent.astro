@@ -11,6 +11,7 @@ import HeroCorePanel from "@/components/HeroCorePanel"
 import { FaGithub, FaLinkedin, FaDev, FaWhatsapp } from "react-icons/fa"
 import { FaXTwitter } from "react-icons/fa6"
 import SiteFooter from "@/components/SiteFooter.astro"
+import DiagnosisCta from "@/components/DiagnosisCta.astro"
 import { useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
 
@@ -65,6 +66,7 @@ const t = useTranslations(lang)
               <FaWhatsapp aria-hidden="true" />
               <span>{t("cta.whatsapp")}</span>
             </a>
+            {lang === "es" && <DiagnosisCta placement="hero" />}
             <a
               href="#cases"
               class="inline-flex min-h-12 items-center rounded-xl border border-slate-300 px-6 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/5"
