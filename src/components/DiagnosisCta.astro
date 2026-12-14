@@ -1,0 +1,30 @@
+---
+import {
+  diagnosisHref,
+  diagnosisLabel,
+  type DiagnosisPlacement,
+} from "@/lib/diagnosis"
+
+interface Props {
+  placement: DiagnosisPlacement
+  variant?: keyof typeof diagnosisHref
+  class?: string
+}
+
+const { placement, variant = "generic" } = Astro.props
+---
+
+<a
+  href={diagnosisHref[variant]}
+  target="_blank"
+  rel="noreferrer"
+  data-analytics="click_diagnostico"
+  data-placement={placement}
+  class:list={[
+    "primary-action inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-3 text-center text-sm font-semibold",
+    Astro.props.class,
+  ]}
+>
+  {diagnosisLabel}
+  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+</a>

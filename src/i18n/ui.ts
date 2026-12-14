@@ -26,6 +26,7 @@ export const ui = {
     "nav.switchTo": "ES, switch to Spanish",
     "nav.menu": "Menu",
     "nav.services": "Services",
+    "nav.blog": "Blog",
     "nav.cases": "Case studies",
     "nav.process": "How we work",
     "nav.about": "About the team",
@@ -130,6 +131,7 @@ export const ui = {
     "contact.description":
       "Tell us how your team operates today. The next step is coordinated on WhatsApp.",
     "contact.emailLabel": "Email",
+    "footer.site": "On this site",
     "footer.legal": "Legal",
     "footer.privacy": "Privacy",
     "footer.terms": "Terms",
@@ -152,6 +154,7 @@ export const ui = {
     "nav.switchTo": "EN, cambiar a inglés",
     "nav.menu": "Menú",
     "nav.services": "Servicios",
+    "nav.blog": "Blog",
     "nav.cases": "Casos",
     "nav.process": "Cómo trabajamos",
     "nav.about": "Sobre el equipo",
@@ -258,6 +261,7 @@ export const ui = {
     "contact.description":
       "Cuéntanos cómo opera tu equipo hoy. El siguiente paso se coordina por WhatsApp.",
     "contact.emailLabel": "Correo",
+    "footer.site": "En el sitio",
     "footer.legal": "Información legal",
     "footer.privacy": "Privacidad",
     "footer.terms": "Términos",

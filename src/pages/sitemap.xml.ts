@@ -1,5 +1,11 @@
 import type { APIRoute } from "astro"
 import { legalPaths } from "@/content/legal"
+import {
+  isoDay,
+  publishedPosts,
+  publishedResources,
+  publishedServices,
+} from "@/lib/consulting"
 import { defaultLang, localePaths } from "@/i18n/ui"
 
 export const prerender = true
@@ -11,7 +17,8 @@ interface Alternate {
 
 interface Entry {
   path: string
-  alternates: Alternate[]
+  alternates?: Alternate[]
+  lastmod?: string
 }
 
 const homeAlternates: Alternate[] = [
@@ -62,12 +69,54 @@ function link(site: URL | undefined, alternate: Alternate) {
   return `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${href}"/>`
 }
 
-export const GET: APIRoute = ({ site }) => {
-  const body = entries
+function latest(dates: Date[]) {
+  return dates.reduce((max, date) => (date > max ? date : max))
+}
+
+export const GET: APIRoute = async ({ site }) => {
+  const services = await publishedServices()
+  const posts = await publishedPosts()
+  const resources = await publishedResources()
+  const published: Entry[] = []
+  if (services.length) {
+    published.push({
+      path: "/es/servicios",
+      lastmod: isoDay(latest(services.map((entry) => entry.data.updatedDate))),
+    })
+    for (const entry of services) {
+      published.push({
+        path: `/es/servicios/${entry.id}`,
+        lastmod: isoDay(entry.data.updatedDate),
+      })
+    }
+  }
+  if (posts.length) {
+    published.push({
+      path: "/es/blog",
+      lastmod: isoDay(latest(posts.map((entry) => entry.data.updatedDate))),
+    })
+    for (const entry of posts) {
+      published.push({
+        path: `/es/blog/${entry.id}`,
+        lastmod: isoDay(entry.data.updatedDate),
+      })
+    }
+  }
+  for (const entry of resources) {
+    published.push({
+      path: `/es/recursos/${entry.id}`,
+      lastmod: isoDay(entry.data.updatedDate),
+    })
+  }
+
+  const body = [...entries, ...published]
     .map((entry) => {
       const loc = new URL(entry.path, site).href
-      const links = entry.alternates.map((alternate) => link(site, alternate))
-      return `  <url>\n    <loc>${loc}</loc>\n${links.join("\n")}\n  </url>`
+      const lines = [`    <loc>${loc}</loc>`]
+      if (entry.lastmod) lines.push(`    <lastmod>${entry.lastmod}</lastmod>`)
+      for (const alternate of entry.alternates ?? [])
+        lines.push(link(site, alternate))
+      return `  <url>\n${lines.join("\n")}\n  </url>`
     })
     .join("\n")
 
