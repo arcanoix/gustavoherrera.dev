@@ -33,13 +33,13 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
       <nav
         aria-label={t("nav.primary")}
-        className={`nav-glass mx-auto flex max-w-6xl items-center gap-x-2 rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-2.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#13101f]/80 sm:px-4 ${
-          lang === "es" ? "flex-nowrap xl:max-w-none" : "flex-wrap"
+        className={`nav-glass mx-auto flex max-w-6xl items-center gap-x-2 gap-y-2 rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-2.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#13101f]/80 sm:px-4 ${
+          lang === "es" ? "flex-nowrap px-2 min-[360px]:px-3 xl:max-w-none" : "flex-wrap"
         }`}
       >
         <a
           href={home}
-          className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+          className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
         >
           <span aria-hidden="true" className="brand-mark">
             GH
@@ -47,7 +47,7 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
           <span
             className={`text-sm font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-100 ${
               lang === "es"
-                ? "hidden sm:inline sm:max-w-[7rem] xl:max-w-none"
+                ? "sr-only sm:not-sr-only sm:inline sm:max-w-[7rem] xl:max-w-none"
                 : "max-w-[7rem] sm:max-w-none"
             }`}
           >
@@ -126,7 +126,11 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
             )}
           </a>
           <details className="nav-menu xl:hidden">
-            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-medium text-slate-700 dark:border-white/10 dark:text-slate-200">
+            <summary
+              className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 dark:border-white/10 dark:text-slate-200 ${
+                lang === "es" ? "px-2 sm:px-3" : "px-3"
+              }`}
+            >
               <Menu className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only sm:not-sr-only">{t("nav.menu")}</span>
             </summary>

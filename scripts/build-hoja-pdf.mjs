@@ -229,5 +229,14 @@ while (cursor < buffer.length) {
   if (/^D:20\d{12}Z$/.test(slice)) buffer.set(stableDate, found)
   cursor = found + stableDate.length
 }
+const stableId = Buffer.from(
+  "/ID [<e1a0deca0f1a0deca0f1a0deca0f1a0d> <e1a0deca0f1a0deca0f1a0deca0f1a0d>]"
+)
+const idAt = buffer.lastIndexOf("/ID [")
+if (idAt !== -1) {
+  const idEnd = buffer.indexOf("]", idAt)
+  const current = buffer.subarray(idAt, idEnd + 1)
+  if (current.length === stableId.length) buffer.set(stableId, idAt)
+}
 writeFileSync(output, buffer)
 console.log(`PDF ${buffer.length} bytes -> ${output}`)
