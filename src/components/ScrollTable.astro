@@ -1,12 +1,28 @@
 ---
-const props = Astro.props
+const html = (await Astro.slots.render("default")) ?? ""
+const headers = [...html.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)]
+  .map((match) =>
+    match[1]
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  )
+  .filter(Boolean)
+const firstCell = html.match(/<td\b[^>]*>([\s\S]*?)<\/td>/i)
+const startsAt = firstCell
+  ? firstCell[1]
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  : ""
+const name = headers.length
+  ? `Tabla: ${headers.slice(0, 4).join(", ")}${startsAt ? `. Empieza en ${startsAt}` : ""}`
+  : "Tabla"
 ---
 
-<div
-  class="table-scroll"
-  tabindex="0"
-  role="region"
-  aria-label="Tabla con desplazamiento horizontal"
->
-  <table {...props}><slot /></table>
+<div class="table-scroll" tabindex="0" role="region" aria-label={name}>
+  <table {...Astro.props}>
+    <caption class="sr-only">{name}</caption>
+    <Fragment set:html={html} />
+  </table>
 </div>

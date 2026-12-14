@@ -3,6 +3,7 @@ import { render } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
 import SiteFooter from "@/components/SiteFooter.astro"
 import FaqList from "@/components/FaqList.astro"
+import MdxLink from "@/components/MdxLink.astro"
 import ScrollTable from "@/components/ScrollTable.astro"
 import { formatLongDate, isoDay, publishedServices } from "@/lib/consulting"
 import { serviceJsonLd } from "@/lib/jsonld"
@@ -46,8 +47,8 @@ const jsonLd = serviceJsonLd(Astro.site, service, path)
       {service.data.title}
     </h1>
     <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
-      Actualizado el
-      <time datetime={isoDay(service.data.updatedDate)}>
+      Actualizado el<time datetime={isoDay(service.data.updatedDate)}>
+        {" "}
         {formatLongDate(service.data.updatedDate)}
       </time>
     </p>
@@ -85,7 +86,7 @@ const jsonLd = serviceJsonLd(Astro.site, service, path)
     </div>
 
     <div class="content-prose mt-10">
-      <Content components={{ table: ScrollTable }} />
+      <Content components={{ a: MdxLink, table: ScrollTable }} />
     </div>
     <FaqList faqs={service.data.faqs} />
   </main>

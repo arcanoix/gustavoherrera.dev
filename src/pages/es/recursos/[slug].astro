@@ -3,6 +3,7 @@ import { render } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
 import SiteFooter from "@/components/SiteFooter.astro"
 import DiagnosisCta from "@/components/DiagnosisCta.astro"
+import MdxLink from "@/components/MdxLink.astro"
 import ScrollTable from "@/components/ScrollTable.astro"
 import { formatLongDate, isoDay, publishedResources } from "@/lib/consulting"
 import { resourceJsonLd } from "@/lib/jsonld"
@@ -31,7 +32,11 @@ const pdfHref =
 
 <Layout
   lang="es"
-  title={`${resource.data.title} | Gustavo Herrera`}
+  title={
+    resource.id === "hoja-de-diagnostico"
+      ? "Hoja de diagnóstico | Gustavo Herrera"
+      : `${resource.data.title} | Gustavo Herrera`
+  }
   description={resource.data.description}
   canonicalPath={path}
   alternates={[]}
@@ -45,8 +50,8 @@ const pdfHref =
       {resource.data.title}
     </h1>
     <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
-      Actualizado el
-      <time datetime={isoDay(resource.data.updatedDate)}>
+      Actualizado el<time datetime={isoDay(resource.data.updatedDate)}>
+        {" "}
         {formatLongDate(resource.data.updatedDate)}
       </time>
     </p>
@@ -81,7 +86,7 @@ const pdfHref =
       )
     }
     <div class="content-prose mt-8">
-      <Content components={{ table: ScrollTable }} />
+      <Content components={{ a: MdxLink, table: ScrollTable }} />
     </div>
     <div class="mt-10">
       <DiagnosisCta placement="hoja_diagnostico" variant="sheet" />

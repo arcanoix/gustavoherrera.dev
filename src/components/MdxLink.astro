@@ -1,0 +1,26 @@
+---
+interface Props {
+  href?: string
+}
+
+const { href = "", ...rest } = Astro.props
+const isWhatsapp =
+  href.startsWith("https://wa.me/") ||
+  href.startsWith("https://api.whatsapp.com/")
+
+function placementFor(pathname: string) {
+  if (pathname.startsWith("/es/blog")) return "blog"
+  if (pathname.startsWith("/es/recursos")) return "hoja_diagnostico"
+  if (pathname.startsWith("/es/servicios")) return "servicio"
+  return "servicio"
+}
+---
+
+<a
+  {...rest}
+  href={href}
+  data-analytics={isWhatsapp ? "click_diagnostico" : undefined}
+  data-placement={isWhatsapp ? placementFor(Astro.url.pathname) : undefined}
+>
+  <slot />
+</a>

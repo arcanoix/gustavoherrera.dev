@@ -3,6 +3,7 @@ import { render } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
 import SiteFooter from "@/components/SiteFooter.astro"
 import DiagnosisCta from "@/components/DiagnosisCta.astro"
+import MdxLink from "@/components/MdxLink.astro"
 import ScrollTable from "@/components/ScrollTable.astro"
 import { formatLongDate, isoDay, publishedPosts } from "@/lib/consulting"
 import { blogPostingJsonLd } from "@/lib/jsonld"
@@ -23,7 +24,7 @@ if (!Astro.site) throw new Error("Astro.site no está configurado")
 const { Content } = await render(post)
 const path = `/es/blog/${post.id}`
 const jsonLd = blogPostingJsonLd(Astro.site, post, path)
-const title = `${post.data.title} | Gustavo Herrera`
+const title = "¿Qué automatizar primero? | Gustavo Herrera"
 ---
 
 <Layout
@@ -53,11 +54,11 @@ const title = `${post.data.title} | Gustavo Herrera`
       >
     </p>
     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-      Publicado el
-      <time datetime={isoDay(post.data.pubDate)}
-        >{formatLongDate(post.data.pubDate)}</time
-      >. Actualizado el
-      <time datetime={isoDay(post.data.updatedDate)}>
+      Publicado el<time datetime={isoDay(post.data.pubDate)}>
+        {" "}
+        {formatLongDate(post.data.pubDate)}</time
+      >. Actualizado el<time datetime={isoDay(post.data.updatedDate)}>
+        {" "}
         {formatLongDate(post.data.updatedDate)}
       </time>.
     </p>
@@ -77,7 +78,7 @@ const title = `${post.data.title} | Gustavo Herrera`
       </p>
     </aside>
     <div class="content-prose mt-8">
-      <Content components={{ table: ScrollTable }} />
+      <Content components={{ a: MdxLink, table: ScrollTable }} />
     </div>
     <section aria-labelledby="fuentes-heading" class="mt-12">
       <h2

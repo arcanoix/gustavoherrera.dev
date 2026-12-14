@@ -46,10 +46,12 @@ function inlines(tokens) {
   if (!tokens?.length) return []
   const out = []
   for (const token of tokens) {
-    if (token.type === "strong") {
-      out.push({ text: inlines(token.tokens), bold: true })
-    } else if (token.type === "em") {
-      out.push({ text: inlines(token.tokens), italics: true })
+    if (token.type === "strong" || token.type === "em") {
+      const mark = token.type === "strong" ? "bold" : "italics"
+      for (const piece of inlines(token.tokens)) {
+        if (piece && typeof piece === "object") out.push({ ...piece, [mark]: true })
+        else out.push({ text: String(piece), [mark]: true })
+      }
     } else if (token.type === "link") {
       out.push({
         text: inlines(token.tokens),
@@ -82,8 +84,9 @@ function blocks(tokens) {
       const level = Math.min(token.depth, 3)
       out.push({ text: inlines(token.tokens), style: `h${level}` })
     } else if (token.type === "paragraph" || token.type === "text") {
+      const pieces = token.tokens ? inlines(token.tokens) : [{ text: token.text }]
       out.push({
-        text: token.tokens ? inlines(token.tokens) : token.text,
+        text: tightenPunctuation(pieces),
         margin: [0, 0, 0, 8],
       })
     } else if (token.type === "list") {
@@ -96,7 +99,7 @@ function blocks(tokens) {
           !inner[0].ol &&
           !inner[0].table
         ) {
-          return inner[0].text
+          return { text: inner[0].text }
         }
         return { stack: inner }
       })
@@ -131,6 +134,62 @@ function blocks(tokens) {
   return out
 }
 
+function endsWithTerminal(piece) {
+  if (!piece) return false
+  if (typeof piece.text === "string") return /[?!¿¡.]$/.test(piece.text.trimEnd())
+  if (Array.isArray(piece.text)) return endsWithTerminal(piece.text.at(-1))
+  return false
+}
+
+function tightenPunctuation(pieces) {
+  const out = []
+  for (const piece of pieces) {
+    const prev = out.at(-1)
+    if (
+      piece &&
+      typeof piece.text === "string" &&
+      piece.text.startsWith(".") &&
+      endsWithTerminal(prev)
+    ) {
+      const rest = piece.text.replace(/^\.+/, "")
+      if (rest) out.push({ ...piece, text: rest })
+      continue
+    }
+    out.push(piece)
+  }
+  return out
+}
+
+function keepWithNext(items) {
+  const out = []
+  for (let index = 0; index < items.length; index++) {
+    const block = items[index]
+    const next = items[index + 1]
+    if (block?.style && String(block.style).startsWith("h") && next) {
+      const group = [block, next]
+      let consumed = 1
+      const following = items[index + 2]
+      if (
+        next.text &&
+        !next.table &&
+        !next.ul &&
+        !next.ol &&
+        following?.style &&
+        String(following.style).startsWith("h") &&
+        items[index + 3]
+      ) {
+        group.push(following, items[index + 3])
+        consumed = 3
+      }
+      out.push({ stack: group, unbreakable: true })
+      index += consumed
+      continue
+    }
+    out.push(block)
+  }
+  return out
+}
+
 const title = quoted("title")
 const brief = literal("enBreve")
 const doc = pdfmake.createPdf({
@@ -154,12 +213,21 @@ const doc = pdfmake.createPdf({
     { text: title, style: "h1" },
     { text: "En breve", style: "h2" },
     { text: brief, margin: [0, 0, 0, 8] },
-    ...blocks(marked.lexer(body)),
+    ...keepWithNext(blocks(marked.lexer(body))),
   ],
 })
 
 const output = path.join(root, "public/recursos/hoja-de-diagnostico.pdf")
 mkdirSync(path.dirname(output), { recursive: true })
-const buffer = await doc.getBuffer()
+const buffer = Buffer.from(await doc.getBuffer())
+const stableDate = Buffer.from("D:20261214120000Z")
+let cursor = 0
+while (cursor < buffer.length) {
+  const found = buffer.indexOf("D:20", cursor)
+  if (found === -1 || found + stableDate.length > buffer.length) break
+  const slice = buffer.subarray(found, found + stableDate.length).toString("latin1")
+  if (/^D:20\d{12}Z$/.test(slice)) buffer.set(stableDate, found)
+  cursor = found + stableDate.length
+}
 writeFileSync(output, buffer)
 console.log(`PDF ${buffer.length} bytes -> ${output}`)
