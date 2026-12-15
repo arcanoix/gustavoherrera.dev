@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets"
 import type { ImageMetadata } from "astro"
+import dgbakerycake from "@/assets/projects/dgbakerycake.png"
 import dgcost from "@/assets/projects/dgcost.png"
 import fogonia from "@/assets/projects/fogonia.png"
 import CaseStudiesAccordion, {
@@ -37,6 +38,7 @@ async function optimize(src: ImageMetadata) {
 }
 
 const images = {
+  dgbakerycake: await optimize(dgbakerycake),
   dgcost: await optimize(dgcost),
   fogonia: await optimize(fogonia),
 }

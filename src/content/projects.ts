@@ -31,6 +31,29 @@ export const PROJECTS = {
       ],
     },
     {
+      id: "dgbakerycake",
+      title: "DGBakeryCake",
+      inDevelopment: false,
+      highlight: "dgbakerycake.com",
+      problem:
+        "An artisanal pastry brand needed an online catalog with direct WhatsApp ordering.",
+      solution:
+        "DGBakeryCake is a custom web catalog with product sections, gallery, recipe book, and WhatsApp order coordination.",
+      result:
+        "Published at dgbakerycake.com with source code available on GitHub.",
+      tags: ["Next.js", "JavaScript"],
+      links: [
+        {
+          name: "DGBakeryCake website",
+          url: "https://www.dgbakerycake.com/",
+        },
+        {
+          name: "GitHub repository",
+          url: "https://github.com/arcanoix/dgbackerycake",
+        },
+      ],
+    },
+    {
       id: "fogonia",
       title: "FogonIA",
       inDevelopment: true,
@@ -73,6 +96,29 @@ export const PROJECTS = {
         {
           name: "Sitio web de DgCost",
           url: "https://www.dgcost.online/",
+        },
+      ],
+    },
+    {
+      id: "dgbakerycake",
+      title: "DGBakeryCake",
+      inDevelopment: false,
+      highlight: "dgbakerycake.com",
+      problem:
+        "Una marca de repostería artesanal necesitaba un catálogo en línea con pedidos directos por WhatsApp.",
+      solution:
+        "DGBakeryCake es un sitio web a medida con catálogo de productos, galería, recetario y coordinación de pedidos por WhatsApp.",
+      result:
+        "Publicado en dgbakerycake.com con código fuente disponible en GitHub.",
+      tags: ["Next.js", "JavaScript"],
+      links: [
+        {
+          name: "Sitio web de DGBakeryCake",
+          url: "https://www.dgbakerycake.com/",
+        },
+        {
+          name: "Repositorio en GitHub",
+          url: "https://github.com/arcanoix/dgbackerycake",
         },
       ],
     },
