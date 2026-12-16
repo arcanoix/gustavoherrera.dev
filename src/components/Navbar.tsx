@@ -14,7 +14,7 @@ interface NavbarProps {
 const Navbar = ({ lang, languageHref }: NavbarProps) => {
   const t = useTranslations(lang)
   const home = localePaths[lang]
-  const altLangHref = languageHref ?? (lang === "en" ? "/es/" : "/")
+  const altLangHref = languageHref ?? (lang === "en" ? "/es" : "/")
   const altLangLabel = lang === "en" ? "ES" : "EN"
 
   const navLinks = [
@@ -34,7 +34,9 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
       <nav
         aria-label={t("nav.primary")}
         className={`nav-glass mx-auto flex max-w-6xl items-center gap-x-2 gap-y-2 rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-2.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#13101f]/80 sm:px-4 ${
-          lang === "es" ? "flex-nowrap px-2 min-[360px]:px-3 xl:max-w-none" : "flex-wrap"
+          lang === "es"
+            ? "flex-nowrap px-2 min-[360px]:px-3 xl:max-w-none"
+            : "flex-wrap"
         }`}
       >
         <a

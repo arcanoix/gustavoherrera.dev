@@ -7,13 +7,12 @@ export const defaultLang = "en"
 
 export const localePaths = {
   en: "/",
-  es: "/es/",
+  es: "/es",
 } as const satisfies Record<Lang, string>
 
 export const ui = {
   en: {
-    "meta.title":
-      "Gustavo Herrera | Automation, software, and systems integration",
+    "meta.title": "Automation, Software & Integrations | Gustavo Herrera",
     "meta.description":
       "We automate processes, develop software, and integrate systems so your operation no longer depends on manual work. 20+ years of practice, since 2005.",
     "meta.ogDescription":
@@ -140,8 +139,7 @@ export const ui = {
     loading: "Loading...",
   },
   es: {
-    "meta.title":
-      "Gustavo Herrera | Automatizaciones, software e integración de sistemas",
+    "meta.title": "Automatización, software e integraciones | Gustavo Herrera",
     "meta.description":
       "Automatizamos procesos, desarrollamos software e integramos sistemas para que tu operación deje de depender de trabajo manual. 20+ años de práctica, desde 2005.",
     "meta.ogDescription":
