@@ -1,4 +1,4 @@
-import { profile } from "@/content/profile"
+import { links, profile } from "@/content/profile"
 
 export function personId(site: URL) {
   return new URL("/#gustavo-herrera", site).href
@@ -12,16 +12,40 @@ function script(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c")
 }
 
+function breadcrumbList(
+  site: URL,
+  url: string,
+  items: { name: string; path: string }[]
+) {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: new URL(item.path, site).href,
+    })),
+  }
+}
+
 function professionalService(site: URL) {
   return {
     "@type": "ProfessionalService",
     "@id": businessId(site),
     name: profile.name,
-    url: new URL("/es/", site).href,
+    url: new URL("/es", site).href,
     image: new URL("/images/og-es.jpg", site).href,
     founder: { "@id": personId(site) },
     areaServed: ["Venezuela", "Latinoamérica", "Europa"],
     telephone: profile.telephone,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: profile.telephone,
+      url: links.whatsapp,
+      availableLanguage: ["Spanish", "English"],
+    },
     sameAs: profile.sameAs,
   }
 }
@@ -64,6 +88,11 @@ export function serviceJsonLd(
           },
         })),
       },
+      breadcrumbList(site, url, [
+        { name: "Inicio", path: "/es" },
+        { name: "Servicios", path: "/es/servicios" },
+        { name: entry.data.title, path },
+      ]),
     ],
   })
 }
@@ -84,21 +113,32 @@ export function blogPostingJsonLd(
   const url = new URL(path, site).href
   return script({
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": `${url}#article`,
-    headline: entry.data.title,
-    description: entry.data.description,
-    datePublished: entry.data.pubDate.toISOString(),
-    dateModified: entry.data.updatedDate.toISOString(),
-    inLanguage: "es",
-    author: { "@id": personId(site) },
-    image: new URL("/images/og-es.jpg", site).href,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    citation: entry.data.sources.map((source) => ({
-      "@type": "CreativeWork",
-      name: source.title,
-      url: source.url,
-    })),
+    "@graph": [
+      professionalService(site),
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: entry.data.title,
+        description: entry.data.description,
+        datePublished: entry.data.pubDate.toISOString(),
+        dateModified: entry.data.updatedDate.toISOString(),
+        inLanguage: "es",
+        author: { "@id": personId(site) },
+        publisher: { "@id": businessId(site) },
+        image: new URL("/images/og-es.jpg", site).href,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        citation: entry.data.sources.map((source) => ({
+          "@type": "CreativeWork",
+          name: source.title,
+          url: source.url,
+        })),
+      },
+      breadcrumbList(site, url, [
+        { name: "Inicio", path: "/es" },
+        { name: "Blog", path: "/es/blog" },
+        { name: entry.data.title, path },
+      ]),
+    ],
   })
 }
 
@@ -117,21 +157,29 @@ export function resourceJsonLd(
   const url = new URL(path, site).href
   return script({
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": url,
-    name: entry.data.title,
-    description: entry.data.description,
-    inLanguage: "es",
-    datePublished: entry.data.pubDate.toISOString(),
-    dateModified: entry.data.updatedDate.toISOString(),
-    url,
-    isPartOf: { "@id": new URL("/es/", site).href },
-    associatedMedia: {
-      "@type": "MediaObject",
-      name: "hoja-de-diagnostico.pdf",
-      encodingFormat: "application/pdf",
-      contentUrl: new URL("/recursos/hoja-de-diagnostico.pdf", site).href,
-    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url,
+        name: entry.data.title,
+        description: entry.data.description,
+        inLanguage: "es",
+        datePublished: entry.data.pubDate.toISOString(),
+        dateModified: entry.data.updatedDate.toISOString(),
+        url,
+        isPartOf: { "@id": new URL("/es", site).href },
+        associatedMedia: {
+          "@type": "MediaObject",
+          name: "hoja-de-diagnostico.pdf",
+          encodingFormat: "application/pdf",
+          contentUrl: new URL("/recursos/hoja-de-diagnostico.pdf", site).href,
+        },
+      },
+      breadcrumbList(site, url, [
+        { name: "Inicio", path: "/es" },
+        { name: entry.data.title, path },
+      ]),
+    ],
   })
 }
 

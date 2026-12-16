@@ -32,11 +32,9 @@ const pdfHref =
 
 <Layout
   lang="es"
-  title={
-    resource.id === "hoja-de-diagnostico"
-      ? "Hoja de diagnóstico | Gustavo Herrera"
-      : `${resource.data.title} | Gustavo Herrera`
-  }
+  title={resource.id === "hoja-de-diagnostico"
+    ? "Hoja de diagnóstico | Gustavo Herrera"
+    : `${resource.data.title} | Gustavo Herrera`}
   description={resource.data.description}
   canonicalPath={path}
   alternates={[]}
@@ -44,6 +42,15 @@ const pdfHref =
   jsonLd={jsonLd}
 >
   <main class="mx-auto max-w-3xl px-4 pb-20 pt-40 sm:px-6 md:pt-36">
+    <nav aria-label="Ruta de navegación" class="mb-3">
+      <ol
+        class="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-violet-700 dark:text-violet-300"
+      >
+        <li>
+          <a href="/es" class="underline-offset-4 hover:underline">Inicio</a>
+        </li>
+      </ol>
+    </nav>
     <h1
       class="text-3xl font-semibold tracking-tight text-balance text-slate-900 dark:text-white md:text-4xl"
     >

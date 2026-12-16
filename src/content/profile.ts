@@ -17,5 +17,5 @@ export const profile = {
     en: "Automation, software development, and systems integration",
     es: "Automatización, desarrollo de software e integración de sistemas",
   },
-  sameAs: Object.values(links),
+  sameAs: [links.github, links.linkedin, links.dev, links.x, links.freelancer],
 } as const

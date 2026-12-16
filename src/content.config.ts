@@ -5,6 +5,7 @@ const lang = z.enum(["es", "en"])
 
 const article = z.object({
   title: z.string(),
+  metaTitle: z.string().optional(),
   description: z.string(),
   lang,
   pubDate: z.coerce.date(),
