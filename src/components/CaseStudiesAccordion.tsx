@@ -110,112 +110,113 @@ export default function CaseStudiesAccordion({
               </button>
             </h3>
 
-            {isOpen && (
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={triggerId}
-                className="border-t border-slate-200/80 p-4 dark:border-white/10 sm:p-6"
-              >
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-                  <div className="lg:col-span-5">
-                    {project.image && (
-                      <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-[#0a0812]">
-                        <picture>
-                          <source
-                            type="image/avif"
-                            srcSet={project.image.avifSrcset}
-                            sizes="(min-width: 1024px) 440px, 100vw"
-                          />
-                          <source
-                            type="image/webp"
-                            srcSet={project.image.webpSrcset}
-                            sizes="(min-width: 1024px) 440px, 100vw"
-                          />
-                          <img
-                            src={project.image.fallback}
-                            alt={project.screenshotAlt}
-                            width={project.image.width}
-                            height={project.image.height}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover object-top"
-                          />
-                        </picture>
-                      </div>
-                    )}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              hidden={!isOpen}
+              className={`border-t border-slate-200/80 p-4 dark:border-white/10 sm:p-6 ${
+                isOpen ? "" : "hidden"
+              }`}
+            >
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-5">
+                  {project.image && (
+                    <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-[#0a0812]">
+                      <picture>
+                        <source
+                          type="image/avif"
+                          srcSet={project.image.avifSrcset}
+                          sizes="(min-width: 1024px) 440px, 100vw"
+                        />
+                        <source
+                          type="image/webp"
+                          srcSet={project.image.webpSrcset}
+                          sizes="(min-width: 1024px) 440px, 100vw"
+                        />
+                        <img
+                          src={project.image.fallback}
+                          alt={project.screenshotAlt}
+                          width={project.image.width}
+                          height={project.image.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </picture>
+                    </div>
+                  )}
 
-                    {project.id === "tecnofact" && (
-                      <div className="rounded-xl border border-violet-500/20 bg-violet-500/[0.04] p-4 sm:p-5">
-                        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-                          {labels.publishedResults}
-                        </p>
-                        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
-                          {tecnofactFigures.map((figure) => (
-                            <li key={figure.label}>
-                              <p className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
-                                {figure.value}
-                              </p>
-                              <p className="text-sm text-slate-600 dark:text-slate-300">
-                                {figure.label}
-                              </p>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                  {project.id === "tecnofact" && (
+                    <div className="rounded-xl border border-violet-500/20 bg-violet-500/[0.04] p-4 sm:p-5">
+                      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                        {labels.publishedResults}
+                      </p>
+                      <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                        {tecnofactFigures.map((figure) => (
+                          <li key={figure.label}>
+                            <p className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+                              {figure.value}
+                            </p>
+                            <p className="text-sm text-slate-600 dark:text-slate-300">
+                              {figure.label}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
+                  <div>
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                      {labels.problem}
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                      {project.problem}
+                    </p>
                   </div>
 
-                  <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
-                    <div>
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-                        {labels.problem}
-                      </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                        {project.problem}
-                      </p>
-                    </div>
+                  <div>
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                      {labels.result}
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                      {project.result}
+                    </p>
+                  </div>
 
-                    <div>
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-                        {labels.result}
-                      </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                        {project.result}
-                      </p>
-                    </div>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-slate-200 bg-slate-100/80 px-2 py-0.5 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md border border-slate-200 bg-slate-100/80 px-2 py-0.5 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+                  {project.links.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {project.links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 text-sm font-medium text-slate-800 transition-colors hover:border-violet-500/60 hover:text-violet-600 dark:border-white/10 dark:text-slate-200 dark:hover:border-violet-400/50 dark:hover:text-violet-400"
                         >
-                          {tag}
-                        </span>
+                          {link.name}
+                          <span aria-hidden="true">↗</span>
+                        </a>
                       ))}
                     </div>
-
-                    {project.links.length > 0 && (
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {project.links.map((link) => (
-                          <a
-                            key={link.url}
-                            href={link.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 text-sm font-medium text-slate-800 transition-colors hover:border-violet-500/60 hover:text-violet-600 dark:border-white/10 dark:text-slate-200 dark:hover:border-violet-400/50 dark:hover:text-violet-400"
-                          >
-                            {link.name}
-                            <span aria-hidden="true">↗</span>
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  )}
                 </div>
               </div>
-            )}
+            </div>
           </article>
         )
       })}
