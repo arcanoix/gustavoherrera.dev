@@ -54,6 +54,25 @@ export const PROJECTS = {
       ],
     },
     {
+      id: "ferreapp",
+      title: "Ferreapp",
+      inDevelopment: true,
+      highlight: "POS · Multi-currency",
+      problem:
+        "A hardware store client (confidential) needed to eliminate multi-currency cash discrepancies, track fractional inventory sold by meter or kilo, and control stock transfers across branches.",
+      solution:
+        "Ferreapp is a custom multi-currency POS (USD, Bs., Zelle, COP) and fractional inventory platform with branch transfers, role-based permissions, and an audit trail.",
+      result:
+        "In active development for a confidential client. Live interactive preview available.",
+      tags: ["POS", "Multi-currency", "Inventory", "Multi-branch"],
+      links: [
+        {
+          name: "Live preview",
+          url: "https://ferreapp-three.vercel.app/",
+        },
+      ],
+    },
+    {
       id: "fogonia",
       title: "FogonIA",
       inDevelopment: true,
@@ -119,6 +138,25 @@ export const PROJECTS = {
         {
           name: "Repositorio en GitHub",
           url: "https://github.com/arcanoix/dgbackerycake",
+        },
+      ],
+    },
+    {
+      id: "ferreapp",
+      title: "Ferreapp",
+      inDevelopment: true,
+      highlight: "POS · Multimoneda",
+      problem:
+        "Un cliente del sector ferretero (confidencial) necesitaba eliminar descuadres de caja en varias monedas, controlar inventario fraccionado por metro o kilo y gestionar traslados entre sucursales.",
+      solution:
+        "Ferreapp es un sistema a medida de punto de venta multimoneda (USD, Bs., Zelle y COP) e inventario fraccionado con traslados entre sucursales, control por roles y bitácora de auditoría.",
+      result:
+        "En desarrollo activo para un cliente confidencial. Vista previa interactiva disponible.",
+      tags: ["POS", "Multimoneda", "Inventario", "Multi-sucursal"],
+      links: [
+        {
+          name: "Vista previa en vivo",
+          url: "https://ferreapp-three.vercel.app/",
         },
       ],
     },
