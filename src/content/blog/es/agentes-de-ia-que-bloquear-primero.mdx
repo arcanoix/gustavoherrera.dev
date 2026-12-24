@@ -1,0 +1,160 @@
+---
+title: "Agentes de IA en producción: qué bloquear primero (permisos, secretos y aprobación humana)"
+metaTitle: "Seguridad en agentes de IA: qué bloquear primero | Gustavo Herrera"
+description: "Checklist práctico para desplegar agentes de IA sin exponer repositorios, credenciales ni dinero: permisos mínimos, manejo de secretos, MCP y aprobación humana."
+lang: es
+pubDate: 2026-12-24
+updatedDate: 2026-12-24
+tags:
+  - agentes-ia
+  - seguridad
+  - permisos
+  - mcp
+enBreve: |
+  Antes de darle autonomía a un agente de IA, bloquea tres frentes: permisos e identidad, acceso a secretos y acciones irreversibles.
+  Trata todo texto externo (correos, PDFs, issues, páginas) como dato no confiable y limita cada herramienta a su alcance mínimo.
+  Empieza en modo de solo lectura o borrador, registra cada llamada y exige aprobación humana antes de enviar, borrar, pagar o fusionar código.
+sources:
+  - title: "OWASP Top 10 for Agentic Applications for 2026"
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - title: "OWASP Top 10 for LLM Applications 2025"
+    url: "https://genai.owasp.org/llm-top-10/"
+  - title: "Model Context Protocol: Authorization Security Considerations"
+    url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+  - title: "GitHub Docs: Managing your personal access tokens"
+    url: "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+  - title: "GitHub Docs: Push protection"
+    url: "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+draft: false
+---
+
+Conectar un agente de IA a un repositorio, a un correo o a una base de datos cambia por completo el nivel de riesgo respecto a un chatbot que solo responde texto. Un chatbot puede redactar una respuesta equivocada. Un agente con herramientas conectadas puede borrar registros, leer claves, mandar un mensaje a un cliente o abrir cambios sobre código en producción.
+
+Por eso la pregunta inicial no es «¿qué modelo es más listo?», sino **«¿qué debemos bloquear antes de encenderlo?»**. Ningún prompt reemplaza un permiso mal asignado: si una credencial permite escribir en todas las tablas o hacer push directo a `main`, tarde o temprano un error o una instrucción oculta puede usarla.
+
+En esta guía resumimos el orden de bloqueo que aplicamos cuando llevamos agentes a producción: identidad y permisos, secretos, aprobación humana, controles específicos para repositorios y servidores MCP, y una lista corta de señales para auditar cada semana.
+
+## Por qué fallan los agentes en producción
+
+El proyecto [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) ya agrupaba dos riesgos centrales para cualquier sistema con modelos de lenguaje: **LLM01:2025 Prompt Injection** (instrucciones escondidas dentro de datos que el modelo lee) y **LLM06:2025 Excessive Agency** (darle más herramientas, permisos o autonomía de las necesarias). También incluye **LLM02:2025 Sensitive Information Disclosure** y **LLM05:2025 Improper Output Handling**, que aparecen en cuanto un agente lee información privada o entrega salida hacia otro sistema sin validación.
+
+En diciembre de 2025, OWASP publicó el [Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), elaborado junto con más de 100 expertos en seguridad. Ese marco ordena los fallos propios de agentes que planifican y ejecutan pasos en cadena:
+
+- **Desvío de objetivo (`ASI01`):** un correo, PDF, issue o página web trae texto malicioso que cambia lo que el agente intenta hacer.
+- **Abuso de herramientas (`ASI02`):** el agente usa una herramienta que sí tenía permitida, pero de forma dañina (por ejemplo, llamar una API de envío o borrado fuera de contexto).
+- **Abuso de identidad y privilegios (`ASI03`):** hereda credenciales compartidas o demasiado amplias y actúa con más autoridad que la persona o la tarea que lo invocó.
+- **Cadena de suministro agéntica (`ASI04`):** un servidor MCP, plugin o dependencia externa comprometida altera el comportamiento en tiempo de ejecución.
+- **Ejecución inesperada de código (`ASI05`):** entradas en lenguaje natural terminan ejecutándose como comandos de shell o código fuera de un entorno aislado.
+- **Envenenamiento de memoria o contexto (`ASI06`):** datos falsos o manipulados quedan guardados en memoria persistente o en la base RAG y sesgan sesiones futuras.
+
+La lección práctica es sencilla: **asume que el texto que entra puede intentar manipular al agente y que el agente se va a equivocar alguna vez**. La seguridad tiene que vivir en la infraestructura y en los permisos, no en pedirle «por favor, sé cuidadoso» dentro del prompt.
+
+## Los tres frentes que hay que bloquear primero
+
+| Orden | Frente | Qué bloquear antes del primer uso | Qué pasa si se omite |
+|---|---|---|---|
+| **1** | **Permisos e identidad** | Cuenta propia del agente, alcance por repositorio o tabla, solo lectura al inicio, tokens de corta duración | Un error o inyección alcanza sistemas y datos que la tarea no necesitaba |
+| **2** | **Secretos** | Claves fuera del prompt, del código, de los logs y de los archivos que el agente lee; rotación y bloqueo en push | El agente puede copiar, citar en un chat o subir una credencial al repositorio |
+| **3** | **Aprobación humana** | Pausa obligatoria antes de acciones irreversibles o externas: borrar, pagar, enviar mensajes, fusionar PRs o cambiar permisos | Una salida equivocada llega directo a un cliente o a producción sin revisión |
+
+Si el presupuesto o el tiempo alcanzan para endurecer solo una cosa esta semana, empieza por la fila 1: recortar permisos limita el daño incluso cuando todo lo demás falla.
+
+## 1. Permisos e identidad: lo mínimo indispensable
+
+Un error frecuente en equipos pequeños es darle al agente el mismo token personal del dueño o una cuenta con rol de administrador «para probar rápido». Esa comodidad dura hasta el primer incidente.
+
+Qué configurar desde el día uno:
+
+- **Identidad separada.** El agente nunca usa tu usuario personal ni la cuenta principal de administración. Así puedes revocar su acceso en un clic y distinguir en la auditoría qué hizo una persona y qué hizo el agente.
+- **Solo lectura por defecto.** Todo agente nuevo empieza leyendo y proponiendo borradores. El permiso de escritura se abre únicamente para la acción exacta que demostró necesitar, y sobre el recurso exacto.
+- **Tokens granulares con vencimiento.** En GitHub, la documentación sobre [gestión de personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) recomienda usar tokens *fine-grained* en lugar de clásicos siempre que sea posible: se limitan a un solo propietario, a repositorios concretos y a permisos específicos, además de permitir expiración y aprobación por administradores en organizaciones. Para integraciones de larga duración o en nombre de una organización, GitHub recomienda usar una **GitHub App**.
+- **Sin acceso cruzado entre clientes o áreas.** Un agente de soporte que consulta manuales de un proyecto no debe compartir memoria ni índices con otro proyecto ni leer tablas de facturación.
+- **Entorno aislado para código y shell.** Si el agente ejecuta scripts, debe correr en un contenedor o máquina separada sin acceso a tus archivos personales ni a sesiones abiertas en tu computadora, y nunca como `root`.
+
+## 2. Secretos: que el agente no pueda leerlos ni filtrarlos
+
+Un agente de IA no distingue bien entre una variable sensible y un fragmento útil de configuración cuando arma una respuesta, un resumen o un commit. Si el secreto entra al contexto del modelo, deja de estar bajo control.
+
+Controles concretos:
+
+- **Secretos fuera del contexto del modelo.** Las claves de API, contraseñas de base de datos y tokens se inyectan en el servidor o en un gestor de secretos en tiempo de ejecución de la herramienta, no en el prompt ni en archivos `.md` o `.txt` que el agente lee.
+- **Nada de `.env` reales en el workspace del agente.** Para pruebas locales usa datos ficticios y variables dummy. Los archivos `.env` con credenciales reales permanecen fuera del alcance del proceso y en `.gitignore`.
+- **Logs sin credenciales ni datos personales de sobra.** Filtra cabeceras `Authorization`, cookies y cuerpos de respuesta antes de guardar registros o devolvérselos al modelo.
+- **Bloqueo preventivo en el repositorio.** Activar [push protection en GitHub](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) detiene commits con credenciales detectadas antes de que entren al historial del repositorio, tanto desde consola como desde la interfaz web, cargas de archivos y la API REST (y en repositorios públicos también cubre interacciones con el servidor MCP de GitHub). Ten en cuenta que, en repositorios privados, la protección de push a nivel de repositorio requiere habilitar GitHub Secret Protection y no viene activa por defecto.
+- **Plan de rotación claro.** Si una clave se expuso aunque sea unos segundos en un chat, un log o un commit, no basta con borrar el mensaje: hay que revocarla y emitir otra.
+
+## 3. Aprobación humana: dónde poner el freno
+
+Automatizar todo de golpe suele ser contraproducente. En la práctica funciona mejor automatizar la **preparación** (investigar, redactar, validar, abrir un borrador o un PR) y exigir una persona antes de **ejecutar el efecto externo**.
+
+Acciones que deben esperar confirmación humana mientras no exista un historial sólido (y muchas veces siempre):
+
+- **Enviar mensajes externos** (correo, WhatsApp, redes sociales, tickets al cliente): preparar el borrador y que una persona presione enviar.
+- **Fusionar código o desplegar a producción:** el agente trabaja en una rama y abre el *pull request* con pruebas; una persona revisa el diff y hace el merge.
+- **Movimientos de dinero, facturación o cambios de precio:** preparar el borrador o conciliación, nunca emitir o cobrar sin revisión.
+- **Borrar datos o cambiar permisos:** operaciones destructivas o de acceso siempre con confirmación explícita.
+- **Escalar privilegios:** si el agente dice que necesita un permiso nuevo para completar una tarea, esa solicitud se aprueba a mano y se revisa si realmente hace falta.
+
+Un detalle sutil que se suele pasar por alto es la fatiga de aprobación: si le pides a una persona aprobar 40 alertas idénticas al día, terminará pulsando «sí» sin leer. Reserva la aprobación para las acciones de impacto real y automatiza las comprobaciones previas (build, tests, reglas de formato) para que el revisor solo vea lo que importa.
+
+## Controles específicos para servidores MCP
+
+Muchos equipos conectan hoy agentes a herramientas internas y externas usando MCP (*Model Context Protocol*). La especificación oficial de [consideraciones de seguridad de autorización de MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations) establece reglas muy concretas que conviene exigir antes de conectar un servidor MCP en producción:
+
+- **Tokens ligados a su destino (`RFC 8707`).** El cliente MCP debe indicar explícitamente el parámetro `resource` al pedir el token, y el servidor MCP debe validar que ese token fue emitido específicamente para él.
+- **Prohibido reenviar el token (*no token passthrough*).** Un servidor MCP no debe reenviar a una API externa el mismo token que recibió del cliente; si necesita llamar a otro servicio, usa su propia credencial separada.
+- **OAuth 2.1 con PKCE (`S256`) y tokens de vida corta.** Los servidores deben emitir tokens de acceso breves y rotar los *refresh tokens* en clientes públicos para reducir el impacto si alguno se filtra.
+- **HTTPS obligatorio y URIs de redirección exactas.** Nada de redirecciones abiertas ni endpoints de autorización sin cifrado.
+- **Consentimiento contra *confused deputy*.** Si un servidor MCP actúa como proxy hacia terceros con un `client_id` estático, debe pedir consentimiento del usuario antes de reenviar la autorización.
+
+Antes de instalar un servidor MCP de terceros, revisa también quién lo mantiene, qué permisos pide y si realmente necesitas todas las herramientas que expone. Si un agente solo necesita leer issues, desactiva las herramientas de borrado y administración.
+
+## Un caso práctico: un agente que trabaja sobre un repositorio
+
+Para bajar esto a tierra, así se ve la separación de controles en un flujo cotidiano de desarrollo (un agente que ayuda con cambios de código y pruebas):
+
+| Acción | Permitida al agente | Requiere revisión humana |
+|---|---|---|
+| Leer código y documentación del repo | Sí (solo repos autorizados) | No |
+| Crear una rama de trabajo y editar archivos | Sí (rama nueva, nunca `main`) | No |
+| Correr build y pruebas en entorno aislado | Sí (sin secretos de producción) | No |
+| Abrir un *pull request* con resumen del cambio | Sí | No |
+| Fusionar el PR en `main` o hacer `force-push` | **No** | **Sí** |
+| Leer o modificar variables de entorno de producción | **No** | **Sí** |
+| Cerrar o borrar ramas/repositorios | **No** | **Sí** |
+
+Con ese diseño el agente ahorra horas de trabajo repetitivo, pero el peor fallo posible es un *pull request* defectuoso que nunca llega a producción.
+
+## Qué revisar cada semana
+
+Un control configurado una vez se degrada con el tiempo si nadie mira los registros. Una revisión semanal de diez minutos cubre lo esencial:
+
+1. **Lista de tokens y apps conectadas:** revocar cualquier token sin uso o con permisos que ya no aplican.
+2. **Registro de acciones y errores:** buscar llamadas repetidas en bucle, intentos bloqueados de acceso o salidas inusuales hacia dominios externos.
+3. **Prompts y reglas de entrada:** confirmar que ningún documento o dato externo se esté guardando sin filtro en la memoria del agente.
+4. **Cobertura de pruebas:** cada vez que encuentres un caso raro (un correo con instrucciones escondidas, un dato mal formado), agrégalo a la batería de pruebas antes de ampliar permisos.
+
+Si todavía estás decidiendo si ese proceso siquiera conviene automatizarlo con un agente o basta con reglas simples, en [¿Qué automatizar primero?](/es/blog/que-automatizar-primero) explicamos la matriz de ahorro, riesgo y esfuerzo que usamos antes de escribir código.
+
+## Preguntas frecuentes
+
+### ¿Basta con poner reglas de seguridad en el prompt del sistema?
+No. El prompt ayuda a guiar el comportamiento normal, pero no es una barrera de seguridad. Un correo, documento o página con instrucciones escondidas puede desviarlo. Las barreras reales son los permisos mínimos, los secretos fuera del contexto, el aislamiento de ejecución y la aprobación humana.
+
+### ¿Puedo usar un agente de IA si manejo datos sensibles de clientes?
+Sí, siempre que se defina primero qué datos necesita realmente la tarea, cuáles no deben salir de la empresa y con qué proveedor o modelo se procesarán. Minimizar los campos enviados y evitar registros con datos personales reduce mucho la exposición.
+
+### ¿Cuándo conviene un agente en lugar de una automatización con reglas?
+Cuando la entrada es texto libre (correos, documentos, mensajes variados) y hace falta clasificar, resumir o proponer pasos. Si la secuencia de pasos es fija, una automatización tradicional es más barata, rápida y predecible.
+
+### ¿Qué hago si un agente comete un error o entra en bucle?
+Necesitas un botón de parada claro (revocar su token o pausar el servicio), límites de llamadas por tarea y registro de cada paso para entender qué ocurrió antes de volver a encenderlo.
+
+### ¿Qué pasa con las contraseñas de las herramientas que uso?
+No se pegan en el chat ni se guardan dentro del código. Se gestionan mediante tokens granulares, OAuth o gestores de secretos, con el permiso más bajo que permita completar la tarea.
+
+## Siguiente paso
+
+Si quieres evaluar qué tareas conviene delegar a un agente en tu empresa —y qué permisos deberías bloquear desde el inicio—, descarga la [hoja de diagnóstico](/es/recursos/hoja-de-diagnostico) para puntuar tus procesos antes de construir.
+
+Relacionado: [Agentes de IA](/es/servicios/agentes-de-ia) · [Automatización con IA](/es/servicios/automatizacion-con-ia) · [Integración de sistemas](/es/servicios/integracion-de-sistemas) · [¿Qué automatizar primero?](/es/blog/que-automatizar-primero)
