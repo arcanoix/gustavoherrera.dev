@@ -1,5 +1,6 @@
 ---
 import { legalPaths } from "@/content/legal"
+import BrandMark from "@/components/BrandMark"
 import { useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
 
@@ -61,8 +62,15 @@ const termsHref = legalPaths.terms[lang]
         {t("footer.terms")}
       </a>
     </nav>
-    <p class="text-center text-sm text-slate-500 dark:text-slate-400">
-      {t("footer.made")} &#x2665; by Gustavo Herrera | @arcanoix
+    <p
+      class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-slate-500 dark:text-slate-400"
+    >
+      <BrandMark className="h-5 w-5 shrink-0" />
+      <span>
+        {t("footer.made")} &#x2665; by Gustavo Herrera<span
+          class="text-violet-600 dark:text-violet-400">.</span
+        > | @arcanoix
+      </span>
     </p>
   </div>
 </footer>

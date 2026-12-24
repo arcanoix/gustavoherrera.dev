@@ -2,6 +2,7 @@ import { Languages, Menu } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa"
 import { links } from "@/content/profile"
 import { diagnosisHref, diagnosisLabel } from "@/lib/diagnosis"
+import { BrandMark } from "./BrandMark"
 import { ModeToggle } from "./ModeToggle"
 import { localePaths, type Lang } from "@/i18n/ui"
 import { useTranslations } from "@/i18n/utils"
@@ -43,17 +44,16 @@ const Navbar = ({ lang, languageHref }: NavbarProps) => {
           href={home}
           className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
         >
-          <span aria-hidden="true" className="brand-mark">
-            GH
-          </span>
+          <BrandMark className="h-8 w-8 shrink-0" />
           <span
             className={`text-sm font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-100 ${
               lang === "es"
-                ? "sr-only sm:not-sr-only sm:inline sm:max-w-[7rem] xl:max-w-none"
-                : "max-w-[7rem] sm:max-w-none"
+                ? "sr-only sm:not-sr-only sm:inline sm:max-w-[7.5rem] xl:max-w-none xl:whitespace-nowrap"
+                : "max-w-[7.5rem] whitespace-nowrap min-[360px]:max-w-none"
             }`}
           >
             Gustavo Herrera
+            <span className="text-violet-600 dark:text-violet-400">.</span>
           </span>
         </a>
 

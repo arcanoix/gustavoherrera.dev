@@ -248,24 +248,6 @@ main[id] {
   pointer-events: none;
 }
 
-.brand-mark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid rgba(167, 139, 250, 0.5);
-  border-radius: 0.65rem;
-  background: rgba(139, 92, 246, 0.12);
-  color: #7c3aed;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-}
-
-.dark .brand-mark {
-  color: #c4b5fd;
-}
-
 .hero-accent {
   color: #7c3aed;
 }
