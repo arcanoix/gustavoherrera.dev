@@ -1,0 +1,81 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import SiteFooter from "@/components/SiteFooter.astro"
+import DiagnosisCta from "@/components/DiagnosisCta.astro"
+import "@/styles/globals.css"
+---
+
+<Layout
+  lang="es"
+  title="Página no encontrada | Gustavo Herrera"
+  description="No encontramos esta página. Vuelve al inicio en español o en inglés."
+  canonicalPath="/404"
+  alternates={[]}
+  localeAlternate={false}
+  robots="noindex, follow"
+>
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="mx-auto flex min-h-[70vh] max-w-3xl flex-col justify-center px-4 pb-20 pt-40 sm:px-6 md:pt-36"
+  >
+    <p class="text-sm font-semibold text-violet-700 dark:text-violet-300">
+      Error 404
+    </p>
+    <h1
+      class="mt-3 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white md:text-4xl"
+    >
+      No encontramos esta página
+    </h1>
+    <p
+      class="mt-4 max-w-prose text-lg leading-relaxed text-slate-700 dark:text-slate-300"
+    >
+      El enlace puede estar incompleto o la página ya no existe. Puedes volver
+      al inicio en español o en inglés.
+    </p>
+    <div class="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
+      <a
+        href="/es"
+        class="primary-action inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold"
+      >
+        Volver al inicio
+      </a>
+      <a
+        href="/"
+        class="secondary-action inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold"
+      >
+        English home
+      </a>
+    </div>
+    <ul class="mt-8 grid gap-2 text-sm font-semibold">
+      <li>
+        <a
+          href="/es/servicios"
+          class="inline-flex min-h-11 items-center text-violet-800 underline-offset-4 hover:underline dark:text-violet-300"
+        >
+          Servicios
+        </a>
+      </li>
+      <li>
+        <a
+          href="/es/blog"
+          class="inline-flex min-h-11 items-center text-violet-800 underline-offset-4 hover:underline dark:text-violet-300"
+        >
+          Blog
+        </a>
+      </li>
+      <li>
+        <a
+          href="/es/recursos/hoja-de-diagnostico"
+          class="inline-flex min-h-11 items-center text-violet-800 underline-offset-4 hover:underline dark:text-violet-300"
+        >
+          Hoja de diagnóstico
+        </a>
+      </li>
+    </ul>
+    <div class="mt-8">
+      <DiagnosisCta placement="hero" lang="es" />
+    </div>
+  </main>
+  <SiteFooter lang="es" />
+</Layout>

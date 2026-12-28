@@ -40,8 +40,14 @@ const pdfHref =
   alternates={[]}
   localeAlternate={false}
   jsonLd={jsonLd}
+  languageHref="/"
+  languageNote="Esta página solo está en español. EN abre el inicio en inglés."
 >
-  <main class="mx-auto max-w-3xl px-4 pb-20 pt-40 sm:px-6 md:pt-36">
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="mx-auto max-w-3xl px-4 pb-20 pt-40 sm:px-6 md:pt-36"
+  >
     <nav aria-label="Ruta de navegación" class="mb-3">
       <ol
         class="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-violet-700 dark:text-violet-300"
@@ -96,7 +102,7 @@ const pdfHref =
       <Content components={{ a: MdxLink, table: ScrollTable }} />
     </div>
     <div class="mt-10">
-      <DiagnosisCta placement="hoja_diagnostico" variant="sheet" />
+      <DiagnosisCta placement="hoja_diagnostico" variant="sheet" lang="es" />
     </div>
   </main>
   <SiteFooter lang="es" />

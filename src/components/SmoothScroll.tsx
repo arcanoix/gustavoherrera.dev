@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type PropsWithChildren } from "react"
 import { IoBugSharp } from "react-icons/io5"
 import LocomotiveScroll from "locomotive-scroll"
 import "locomotive-scroll/dist/locomotive-scroll.css"
-import Navbar from "./Navbar"
 import { useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
 
@@ -52,7 +51,6 @@ const SmoothScroll = ({ children, lang }: SmoothScrollProps) => {
       )}
 
       {/* Main content */}
-      <Navbar lang={lang} />
       <div data-scroll-container ref={scrollRef}>
         {children}
       </div>

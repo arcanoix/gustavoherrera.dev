@@ -38,8 +38,14 @@ const title = post.data.metaTitle ?? `${post.data.title} | Gustavo Herrera`
   publishedTime={post.data.pubDate.toISOString()}
   modifiedTime={post.data.updatedDate.toISOString()}
   jsonLd={jsonLd}
+  languageHref="/"
+  languageNote="Esta página solo está en español. EN abre el inicio en inglés."
 >
-  <main class="mx-auto max-w-3xl px-4 pb-20 pt-40 sm:px-6 md:pt-36">
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="mx-auto max-w-3xl px-4 pb-20 pt-40 sm:px-6 md:pt-36"
+  >
     <nav aria-label="Ruta de navegación">
       <ol
         class="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-violet-700 dark:text-violet-300"
@@ -115,7 +121,7 @@ const title = post.data.metaTitle ?? `${post.data.title} | Gustavo Herrera`
       </ol>
     </section>
     <div class="mt-10">
-      <DiagnosisCta placement="blog" />
+      <DiagnosisCta placement="blog" lang="es" />
     </div>
   </main>
   <SiteFooter lang="es" />

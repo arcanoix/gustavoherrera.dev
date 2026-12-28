@@ -198,6 +198,21 @@ body {
   outline-offset: 4px;
 }
 
+.skip-link:focus,
+.skip-link:focus-visible {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 0.75rem;
+  background: #7c3aed;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  outline: 2px solid #8b5cf6;
+  outline-offset: 4px;
+}
+
 section[id],
 main[id] {
   scroll-margin-top: 11rem;
@@ -271,6 +286,28 @@ main[id] {
 .primary-action:hover {
   background: #6d28d9;
   box-shadow: 0 6px 32px rgba(124, 58, 237, 0.36);
+}
+
+.secondary-action {
+  border: 1px solid rgb(203 213 225);
+  background: transparent;
+  color: rgb(30 41 59);
+  transition:
+    background-color 180ms,
+    border-color 180ms;
+}
+
+.secondary-action:hover {
+  background: rgb(241 245 249);
+}
+
+.dark .secondary-action {
+  border-color: rgb(255 255 255 / 0.15);
+  color: rgb(226 232 240);
+}
+
+.dark .secondary-action:hover {
+  background: rgb(255 255 255 / 0.05);
 }
 
 .hero-core {
@@ -403,22 +440,21 @@ html:not(.dark) .theme-name-to-light {
   }
 }
 
-/* Section labels keep the display face. The hero sentence uses the text face so it stays readable. */
-.section-heading {
-  font-family: "Michroma", "Hanken Grotesk", sans-serif;
-}
-
+/* Hero stays larger than every section heading on mobile and desktop. */
 .hero-title {
   font-family: "Hanken Grotesk", "Hanken Grotesk Fallback", system-ui,
     sans-serif;
-  font-size: clamp(1.375rem, 2.35vw, 2.5rem);
+  font-size: clamp(1.75rem, 1.15rem + 2.4vw, 3rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.03em;
 }
 
 .section-heading {
-  font-size: clamp(1.2rem, 2.4vw, 1.9rem);
+  font-family: "Hanken Grotesk", "Hanken Grotesk Fallback", system-ui,
+    sans-serif;
+  font-size: clamp(1.5rem, 1.2rem + 1.15vw, 2.25rem);
+  line-height: 1.25;
 }
 
 .hero-core {
@@ -570,9 +606,25 @@ html:not(.dark) .theme-name-to-light {
   color: white;
 }
 
-.table-scroll {
-  max-width: 100%;
+.table-block {
   margin-top: 1.25rem;
+}
+
+.table-scroll-hint {
+  display: none;
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(91 33 182);
+}
+
+.dark .table-scroll-hint {
+  color: rgb(196 181 253);
+}
+
+.table-scroll {
+  position: relative;
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -603,4 +655,99 @@ html:not(.dark) .theme-name-to-light {
 
 .dark .table-scroll th {
   color: white;
+}
+
+@media (min-width: 768px) {
+  .table-scroll-hint {
+    display: block;
+  }
+
+  .table-scroll::after {
+    content: "";
+    pointer-events: none;
+    position: sticky;
+    right: 0;
+    top: 0;
+    float: right;
+    width: 2.25rem;
+    height: 100%;
+    margin-left: -2.25rem;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(248 250 252 / 0.95)
+    );
+  }
+
+  .dark .table-scroll::after {
+    background: linear-gradient(90deg, transparent, rgb(5 5 7 / 0.95));
+  }
+}
+
+@media (max-width: 767px) {
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .table-scroll table,
+  .table-scroll thead,
+  .table-scroll tbody,
+  .table-scroll th,
+  .table-scroll td,
+  .table-scroll tr {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .table-scroll table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table-scroll thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .table-scroll tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid rgb(221 214 254);
+    border-radius: 0.9rem;
+    padding: 0.65rem 0.8rem;
+    background: rgb(255 255 255 / 0.7);
+  }
+
+  .dark .table-scroll tr {
+    border-color: rgb(76 29 149 / 0.45);
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  .table-scroll td {
+    border: 0;
+    padding: 0.4rem 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .table-scroll td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgb(91 33 182);
+  }
+
+  .dark .table-scroll td::before {
+    color: rgb(196 181 253);
+  }
 }

@@ -61,6 +61,7 @@ export default function CaseStudiesAccordion({
       {projects.map((project) => {
         const isOpen = openIds.includes(project.id)
         const triggerId = `case-trigger-${project.id}`
+        const titleId = `case-title-${project.id}`
         const panelId = `case-panel-${project.id}`
 
         return (
@@ -74,12 +75,16 @@ export default function CaseStudiesAccordion({
                 id={triggerId}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
+                aria-labelledby={titleId}
                 onClick={() => toggle(project.id)}
                 className="flex min-h-12 w-full flex-col justify-between gap-4 p-4 text-left transition-colors hover:bg-slate-50/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-violet-500 dark:hover:bg-white/[0.03] sm:flex-row sm:items-center sm:p-6"
               >
                 <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                   <span className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                    <span
+                      id={titleId}
+                      className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white"
+                    >
                       {project.title}
                     </span>
                     {project.inDevelopment && (
