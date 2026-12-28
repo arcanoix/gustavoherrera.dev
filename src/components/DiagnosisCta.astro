@@ -1,21 +1,23 @@
 ---
 import {
-  diagnosisHref,
-  diagnosisLabel,
+  diagnosisCopy,
   type DiagnosisPlacement,
 } from "@/lib/diagnosis"
+import type { Lang } from "@/i18n/ui"
 
 interface Props {
   placement: DiagnosisPlacement
-  variant?: keyof typeof diagnosisHref
+  variant?: "generic" | "sheet"
+  lang?: Lang
   class?: string
 }
 
-const { placement, variant = "generic" } = Astro.props
+const { placement, variant = "generic", lang = "es" } = Astro.props
+const copy = diagnosisCopy(lang)
 ---
 
 <a
-  href={diagnosisHref[variant]}
+  href={copy.href[variant]}
   target="_blank"
   rel="noreferrer"
   data-analytics="click_diagnostico"
@@ -25,6 +27,6 @@ const { placement, variant = "generic" } = Astro.props
     Astro.props.class,
   ]}
 >
-  {diagnosisLabel}
-  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+  {copy.label}
+  <span class="sr-only">{copy.newTab}</span>
 </a>

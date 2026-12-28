@@ -123,12 +123,35 @@
       gtag("config", measurementId)
     }
 
-    if ("requestIdleCallback" in window) {
-      requestIdleCallback(loadGoogleAnalytics, { timeout: 4000 })
+    var gaScheduled = false
+    function scheduleGoogleAnalytics() {
+      if (gaScheduled) return
+      gaScheduled = true
+      loadGoogleAnalytics()
+    }
+    function onFirstInteraction() {
+      scheduleGoogleAnalytics()
+    }
+    window.addEventListener("pointerdown", onFirstInteraction, {
+      once: true,
+      passive: true,
+    })
+    window.addEventListener("keydown", onFirstInteraction, { once: true })
+    window.addEventListener("scroll", onFirstInteraction, {
+      once: true,
+      passive: true,
+    })
+    window.addEventListener("touchstart", onFirstInteraction, {
+      once: true,
+      passive: true,
+    })
+    function fallbackGoogleAnalytics() {
+      setTimeout(scheduleGoogleAnalytics, 8000)
+    }
+    if (document.readyState === "complete") {
+      fallbackGoogleAnalytics()
     } else {
-      window.addEventListener("load", function () {
-        setTimeout(loadGoogleAnalytics, 1200)
-      })
+      window.addEventListener("load", fallbackGoogleAnalytics)
     }
   }
 

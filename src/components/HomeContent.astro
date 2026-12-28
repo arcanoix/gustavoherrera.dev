@@ -23,7 +23,7 @@ const { lang } = Astro.props
 const t = useTranslations(lang)
 ---
 
-<main id="top" class="text-slate-800 dark:text-slate-200">
+<main id="main-content" tabindex="-1" class="text-slate-800 dark:text-slate-200">
   <section class="relative" aria-labelledby="hero-heading">
     <div
       class="mx-auto flex max-w-6xl flex-col justify-start px-4 pb-14 pt-44 sm:px-6 md:pb-16 xl:pt-32"
@@ -55,21 +55,21 @@ const t = useTranslations(lang)
           <div
             class="flex flex-col items-stretch gap-3 pt-1 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center"
           >
+            <DiagnosisCta placement="hero" lang={lang} />
             <a
               href={links.whatsapp}
               target="_blank"
               rel="noreferrer"
               data-analytics="click_whatsapp"
               data-placement="hero"
-              class="primary-action inline-flex min-h-12 items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
+              class="secondary-action inline-flex min-h-12 items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
             >
               <FaWhatsapp aria-hidden="true" />
               <span>{t("cta.whatsapp")}</span>
             </a>
-            {lang === "es" && <DiagnosisCta placement="hero" />}
             <a
               href="#cases"
-              class="inline-flex min-h-12 items-center rounded-xl border border-slate-300 px-6 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/5"
+              class="secondary-action inline-flex min-h-12 items-center rounded-xl px-6 text-sm font-semibold"
             >
               {t("hero.viewCases")}
             </a>
@@ -139,7 +139,7 @@ const t = useTranslations(lang)
 
   <section id="cases" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
     <h2
-      class="section-heading mb-10 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white md:text-4xl"
+      class="section-heading mb-10 font-semibold tracking-tight text-slate-900 dark:text-white"
     >
       {t("section.cases")}
     </h2>
@@ -153,7 +153,7 @@ const t = useTranslations(lang)
   >
     <h2
       id="background-heading"
-      class="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+      class="section-heading mb-6 font-semibold tracking-tight text-slate-900 dark:text-white"
     >
       {t("section.background")}
     </h2>
@@ -213,7 +213,7 @@ const t = useTranslations(lang)
 
   <section id="proof" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
     <h2
-      class="section-heading mb-10 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white md:text-4xl"
+      class="section-heading mb-10 font-semibold tracking-tight text-slate-900 dark:text-white"
     >
       {t("section.proof")}
     </h2>
@@ -243,7 +243,7 @@ const t = useTranslations(lang)
 
   <section id="about" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
     <h2
-      class="section-heading mb-10 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white md:text-4xl"
+      class="section-heading mb-10 font-semibold tracking-tight text-slate-900 dark:text-white"
     >
       {t("section.about")}
     </h2>
@@ -297,7 +297,7 @@ const t = useTranslations(lang)
     >
       <div class="flex flex-col gap-4">
         <h2
-          class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white md:text-4xl"
+          class="section-heading font-semibold tracking-tight text-slate-900 dark:text-white"
         >
           {t("section.contact")}
         </h2>

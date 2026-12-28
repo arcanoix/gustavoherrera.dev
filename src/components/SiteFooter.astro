@@ -18,46 +18,42 @@ const termsHref = legalPaths.terms[lang]
   <div
     class="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-6 sm:px-6"
   >
-    {
-      lang === "es" && (
-        <nav
-          aria-label={t("footer.site")}
-          class="flex flex-wrap items-center justify-center gap-x-4"
-        >
-          <a
-            href="/es/servicios"
-            class="inline-flex min-h-11 items-center text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
-          >
-            Servicios
-          </a>
-          <a
-            href="/es/blog"
-            class="inline-flex min-h-11 items-center text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
-          >
-            Blog
-          </a>
-          <a
-            href="/es/recursos/hoja-de-diagnostico"
-            class="inline-flex min-h-11 items-center text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
-          >
-            Hoja de diagnóstico
-          </a>
-        </nav>
-      )
-    }
+    <nav
+      aria-label={t("footer.site")}
+      class="flex flex-wrap items-center justify-center gap-x-1"
+    >
+      <a
+        href={lang === "es" ? "/es/servicios" : "/#services"}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
+      >
+        {t("nav.services")}
+      </a>
+      <a
+        href="/es/blog"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
+      >
+        {lang === "en" ? t("nav.blogEs") : t("nav.blog")}
+      </a>
+      <a
+        href="/es/recursos/hoja-de-diagnostico"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
+      >
+        {lang === "en" ? t("nav.sheetEs") : "Hoja de diagnóstico"}
+      </a>
+    </nav>
     <nav
       aria-label={t("footer.legal")}
-      class="flex flex-wrap items-center justify-center gap-x-4"
+      class="flex flex-wrap items-center justify-center gap-x-1"
     >
       <a
         href={privacyHref}
-        class="inline-flex min-h-11 items-center text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
       >
         {t("footer.privacy")}
       </a>
       <a
         href={termsHref}
-        class="inline-flex min-h-11 items-center text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-medium text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-300 dark:hover:text-violet-300"
       >
         {t("footer.terms")}
       </a>

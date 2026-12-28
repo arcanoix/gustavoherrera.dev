@@ -1,11 +1,12 @@
 ---
 import SpeedInsights from "@vercel/speed-insights/astro"
 import GoogleAnalytics from "@/components/GoogleAnalytics.astro"
-import Navbar from "@/components/Navbar"
-import ConstellationCanvas from "@/components/ConstellationCanvas"
+import Navbar from "@/components/Navbar.astro"
+import ConstellationCanvas from "@/components/ConstellationCanvas.astro"
 import { useTranslations } from "@/i18n/utils"
 import { defaultLang, localePaths, type Lang } from "@/i18n/ui"
 import { profile } from "@/content/profile"
+import "@/styles/globals.css"
 
 interface Alternate {
   hreflang: string
@@ -20,6 +21,7 @@ interface Props {
   alternates?: Alternate[]
   robots?: string
   languageHref?: string
+  languageNote?: string
   ogType?: "website" | "article"
   publishedTime?: string
   modifiedTime?: string
@@ -157,8 +159,16 @@ const personJson = JSON.stringify(person).replace(/</g, "\\u003c")
   <body
     class="bg-slate-50 text-slate-900 dark:bg-[#050507] dark:text-slate-100 antialiased selection:bg-violet-200 selection:text-violet-950 dark:selection:bg-violet-500/30 dark:selection:text-violet-100"
   >
-    <ConstellationCanvas client:idle />
-    <Navbar lang={lang} languageHref={Astro.props.languageHref} client:idle />
+    <a
+      class="skip-link sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100]"
+      href="#main-content">{t("skip.toContent")}</a
+    >
+    <ConstellationCanvas />
+    <Navbar
+      lang={lang}
+      languageHref={Astro.props.languageHref}
+      languageNote={Astro.props.languageNote}
+    />
     <div class="relative z-10">
       <slot />
     </div>
