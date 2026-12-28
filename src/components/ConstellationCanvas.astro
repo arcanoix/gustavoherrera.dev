@@ -28,16 +28,31 @@
       let maxDistance = 160
       let lastDraw = 0
       let particles: Particle[] = []
+      let staticFrame = false
       const mouse = { x: -9999, y: -9999 }
 
-      const layout = () => {
-        width = window.innerWidth
-        height = window.innerHeight
-        canvas.width = width
-        canvas.height = height
-        const mobile = width < 768
+      const isStaticMode = () =>
+        reducedQuery.matches ||
+        coarseQuery.matches ||
+        window.innerWidth < 768
+
+      const layout = (reuseParticles: boolean) => {
+        const nextWidth = window.innerWidth
+        const nextHeight = window.innerHeight
+        const mobile = nextWidth < 768
         const count = mobile ? 28 : 60
         maxDistance = mobile ? 120 : 165
+        width = nextWidth
+        height = nextHeight
+        canvas.width = width
+        canvas.height = height
+        if (reuseParticles && particles.length === count) {
+          for (const particle of particles) {
+            particle.x = Math.min(Math.max(particle.x, 0), width)
+            particle.y = Math.min(Math.max(particle.y, 0), height)
+          }
+          return
+        }
         particles = Array.from({ length: count }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -135,13 +150,10 @@
         paint(true)
       }
 
-      const start = () => {
+      const start = (reuseParticles = false) => {
         stopLoop()
-        layout()
-        const staticFrame =
-          reducedQuery.matches ||
-          coarseQuery.matches ||
-          window.innerWidth < 768
+        layout(reuseParticles)
+        staticFrame = isStaticMode()
         if (staticFrame) {
           paint(false)
           return
@@ -149,13 +161,38 @@
         animationFrameId = requestAnimationFrame(loop)
       }
 
+      const onResize = () => {
+        const nextWidth = window.innerWidth
+        const nextHeight = window.innerHeight
+        if (nextWidth === width) {
+          if (nextHeight === height) return
+          height = nextHeight
+          canvas.height = height
+          for (const particle of particles) {
+            particle.y = Math.min(Math.max(particle.y, 0), height)
+          }
+          if (staticFrame) paint(false)
+          return
+        }
+        start(false)
+      }
+
+      const onThemeChange = () => {
+        if (!particles.length) return
+        paint(false)
+      }
+
       start()
-      window.addEventListener("resize", start)
+      window.addEventListener("resize", onResize)
       if (!coarseQuery.matches) {
         window.addEventListener("mousemove", onMouseMove)
         window.addEventListener("mouseleave", onMouseLeave)
       }
-      reducedQuery.addEventListener("change", start)
+      reducedQuery.addEventListener("change", () => start(true))
+      new MutationObserver(onThemeChange).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      })
     }
   }
 </script>

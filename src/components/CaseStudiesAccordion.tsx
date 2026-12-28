@@ -61,7 +61,6 @@ export default function CaseStudiesAccordion({
       {projects.map((project) => {
         const isOpen = openIds.includes(project.id)
         const triggerId = `case-trigger-${project.id}`
-        const titleId = `case-title-${project.id}`
         const panelId = `case-panel-${project.id}`
 
         return (
@@ -69,22 +68,18 @@ export default function CaseStudiesAccordion({
             key={project.id}
             className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/80 dark:border-white/10 dark:bg-white/[0.04]"
           >
-            <h3 className="m-0">
-              <button
-                type="button"
-                id={triggerId}
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                aria-labelledby={titleId}
-                onClick={() => toggle(project.id)}
-                className="flex min-h-12 w-full flex-col justify-between gap-4 p-4 text-left transition-colors hover:bg-slate-50/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-violet-500 dark:hover:bg-white/[0.03] sm:flex-row sm:items-center sm:p-6"
-              >
-                <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <span className="flex flex-wrap items-center gap-2.5">
-                    <span
-                      id={titleId}
-                      className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white"
-                    >
+            <div className="p-4 sm:p-6">
+              <h3 className="m-0">
+                <button
+                  type="button"
+                  id={triggerId}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => toggle(project.id)}
+                  className="flex min-h-12 w-full flex-col justify-between gap-4 text-left transition-colors hover:bg-slate-50/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-violet-500 dark:hover:bg-white/[0.03] sm:flex-row sm:items-center"
+                >
+                  <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
+                    <span className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
                       {project.title}
                     </span>
                     {project.inDevelopment && (
@@ -93,27 +88,27 @@ export default function CaseStudiesAccordion({
                       </span>
                     )}
                   </span>
-                  <span className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {project.solution}
-                  </span>
-                </span>
 
-                <span className="flex shrink-0 flex-wrap items-center gap-3 self-start sm:self-center">
-                  <span className="rounded-lg border border-violet-500/20 bg-violet-500/[0.06] px-2.5 py-1 font-mono text-xs font-medium text-violet-700 dark:text-violet-300">
-                    {project.highlight}
+                  <span className="flex shrink-0 flex-wrap items-center gap-3 self-start sm:self-center">
+                    <span className="rounded-lg border border-violet-500/20 bg-violet-500/[0.06] px-2.5 py-1 font-mono text-xs font-medium text-violet-700 dark:text-violet-300">
+                      {project.highlight}
+                    </span>
+                    <span className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-800 dark:border-white/15 dark:text-slate-200">
+                      <span>{isOpen ? labels.closeCase : labels.viewCase}</span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-4 w-4 transition-transform duration-150 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </span>
                   </span>
-                  <span className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-800 dark:border-white/15 dark:text-slate-200">
-                    <span>{isOpen ? labels.closeCase : labels.viewCase}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={`h-4 w-4 transition-transform duration-150 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </span>
-                </span>
-              </button>
-            </h3>
+                </button>
+              </h3>
+              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {project.solution}
+              </p>
+            </div>
 
             <div
               id={panelId}

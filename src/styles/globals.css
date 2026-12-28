@@ -597,6 +597,12 @@ html:not(.dark) .theme-name-to-light {
   color: rgb(196 181 253);
 }
 
+.content-prose a.primary-action,
+.dark .content-prose a.primary-action {
+  color: #fff;
+  text-decoration: none;
+}
+
 .content-prose strong {
   font-weight: 600;
   color: rgb(15 23 42);
@@ -620,6 +626,11 @@ html:not(.dark) .theme-name-to-light {
 
 .dark .table-scroll-hint {
   color: rgb(196 181 253);
+}
+
+.table-scroll-wrap {
+  position: relative;
+  max-width: 100%;
 }
 
 .table-scroll {
@@ -662,16 +673,14 @@ html:not(.dark) .theme-name-to-light {
     display: block;
   }
 
-  .table-scroll::after {
+  .table-scroll-wrap::after {
     content: "";
     pointer-events: none;
-    position: sticky;
-    right: 0;
+    position: absolute;
     top: 0;
-    float: right;
+    right: 0;
+    bottom: 0;
     width: 2.25rem;
-    height: 100%;
-    margin-left: -2.25rem;
     background: linear-gradient(
       90deg,
       transparent,
@@ -679,12 +688,16 @@ html:not(.dark) .theme-name-to-light {
     );
   }
 
-  .dark .table-scroll::after {
+  .dark .table-scroll-wrap::after {
     background: linear-gradient(90deg, transparent, rgb(5 5 7 / 0.95));
   }
 }
 
 @media (max-width: 767px) {
+  .table-scroll-wrap::after {
+    display: none;
+  }
+
   .table-scroll {
     overflow: visible;
   }

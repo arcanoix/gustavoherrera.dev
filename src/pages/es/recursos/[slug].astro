@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter.astro"
 import DiagnosisCta from "@/components/DiagnosisCta.astro"
 import MdxLink from "@/components/MdxLink.astro"
 import ScrollTable from "@/components/ScrollTable.astro"
+import HojaMidCta from "@/components/HojaMidCta.astro"
 import { formatLongDate, isoDay, publishedResources } from "@/lib/consulting"
 import { resourceJsonLd } from "@/lib/jsonld"
 import "@/styles/globals.css"
@@ -99,7 +100,9 @@ const pdfHref =
       )
     }
     <div class="content-prose mt-8">
-      <Content components={{ a: MdxLink, table: ScrollTable }} />
+      <Content
+        components={{ a: MdxLink, table: ScrollTable, HojaMidCta }}
+      />
     </div>
     <div class="mt-10">
       <DiagnosisCta placement="hoja_diagnostico" variant="sheet" lang="es" />
