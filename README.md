@@ -100,7 +100,7 @@ Public assets are served from the site root: `public/images/cover.png` is availa
 
 ### Analytics
 
-`src/components/GoogleAnalytics.astro` contains the Google Analytics measurement ID and is included by the shared layout. There is no environment-based or production-only guard, so local browsing can also load analytics. WhatsApp clicks send `click_whatsapp`, the hero and navigation buttons also send `cta_hero` or `cta_nav`, and the Freelancer reviews link sends `click_freelancer`. Replace or remove this integration before reusing the site for another portfolio.
+`src/components/GoogleAnalytics.astro` contains the Google Analytics measurement ID and is included by the shared layout. `gtag/js` and `gtag("config", ...)` run only when `location.hostname` is exactly `www.gustavoherrera.dev` or `gustavoherrera.dev`, so local hosts, `127.0.0.1`, and Vercel previews do not load Analytics or send hits. WhatsApp clicks send `click_whatsapp`, diagnosis buttons send `click_diagnostico`, and the Freelancer reviews link sends `click_freelancer`. Replace or remove this integration before reusing the site for another portfolio.
 
 ## Project structure
 
