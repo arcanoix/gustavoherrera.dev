@@ -51,7 +51,7 @@ export const ui = {
     "cards.example": "Illustrative example",
     "services.automation.title": "Automation and applied AI",
     "services.automation.description":
-      "Automate repeated work and apply AI to your documents and rules. Sensitive decisions stay with your team.",
+      "Automate repeated work with n8n, Make, and custom workflows, applying AI to your documents and rules. Sensitive decisions stay with your team.",
     "services.agents.example.requester": "Requester:",
     "services.agents.example.request": "Can I make a policy exception?",
     "services.agents.example.agent": "Agent:",
@@ -65,7 +65,7 @@ export const ui = {
     "services.software.example.launch": "Go-live",
     "services.integrations.title": "Systems integration",
     "services.integrations.description":
-      "Connect APIs, databases, and billing so orders and invoices move between systems without retyping data.",
+      "Connect APIs, CRMs, databases, and billing so leads, orders, and invoices move between systems without retyping data.",
     "services.integrations.example.order": "Order",
     "services.integrations.example.invoice": "CFDI 4.0 invoice",
     "services.integrations.example.record": "Accounting record",
@@ -125,7 +125,7 @@ export const ui = {
     "about.p1Rest":
       " leads this practice of automation, software development, and systems integration.",
     "about.p2":
-      "The work is for operations that still depend on manual entry and follow-up. He has been building software since 2005.",
+      "The work is for operations that still depend on manual entry and follow-up. He has been building software since 2005, with 5 years working in process automation and 3 years building with AI.",
     "section.contact": "Contact",
     "contact.description":
       "Tell us how your team operates today. The next step is coordinated on WhatsApp.",
@@ -178,7 +178,7 @@ export const ui = {
     "cards.example": "Ejemplo ilustrativo",
     "services.automation.title": "Automatizaciones e IA aplicada",
     "services.automation.description":
-      "Automatiza el trabajo que se repite y aplica IA sobre tus documentos y reglas. Las decisiones delicadas siguen en tu equipo.",
+      "Automatiza el trabajo que se repite con n8n, Make y flujos a medida, aplicando IA sobre tus documentos y reglas. Las decisiones delicadas siguen en tu equipo.",
     "services.agents.example.requester": "Solicitante:",
     "services.agents.example.request":
       "¿Puedo hacer una excepción a la política?",
@@ -193,7 +193,7 @@ export const ui = {
     "services.software.example.launch": "Puesta en marcha",
     "services.integrations.title": "Integración de sistemas",
     "services.integrations.description":
-      "Conecta APIs, bases de datos y facturación para mover pedidos y facturas entre sistemas sin volver a capturar datos.",
+      "Conecta APIs, CRM, bases de datos y facturación para mover clientes, pedidos y facturas entre sistemas sin volver a capturar datos.",
     "services.integrations.example.order": "Pedido",
     "services.integrations.example.invoice": "Factura CFDI 4.0",
     "services.integrations.example.record": "Registro contable",
@@ -254,7 +254,7 @@ export const ui = {
     "about.p1Rest":
       " lidera esta práctica de automatización, desarrollo de software e integración de sistemas.",
     "about.p2":
-      "El trabajo es para operaciones que todavía dependen de captura y seguimiento manual. Construye software desde 2005.",
+      "El trabajo es para operaciones que todavía dependen de captura y seguimiento manual. Construye software desde 2005, con 5 años trabajando en automatizaciones y 3 años en proyectos con IA.",
     "section.contact": "Contacto",
     "contact.description":
       "Cuéntanos cómo opera tu equipo hoy. El siguiente paso se coordina por WhatsApp.",

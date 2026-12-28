@@ -23,7 +23,7 @@ const SERVICES: Record<Lang, ServiceNode[]> = {
     {
       id: "ai",
       label: "AI & Agents",
-      stack: "Python · OpenAI · Anthropic · DeepSeek",
+      stack: "Python · n8n · Make · OpenAI · Anthropic",
       detail:
         "Autonomous AI agents and LLM workflows tailored to business rules.",
     },
@@ -46,7 +46,7 @@ const SERVICES: Record<Lang, ServiceNode[]> = {
       label: "REST APIs",
       stack: "Go · Python · Laravel · Docker",
       detail:
-        "High-throughput APIs and microservices with zero-downtime deploys.",
+        "High-throughput APIs, CRM integrations, and microservices with zero-downtime deploys.",
     },
     {
       id: "dashboards",
@@ -77,7 +77,7 @@ const SERVICES: Record<Lang, ServiceNode[]> = {
     {
       id: "ai",
       label: "IA y Agentes",
-      stack: "Python · OpenAI · Anthropic · DeepSeek",
+      stack: "Python · n8n · Make · OpenAI · Anthropic",
       detail: "Agentes autónomos y flujos con LLMs adaptados al negocio.",
     },
     {
@@ -99,7 +99,7 @@ const SERVICES: Record<Lang, ServiceNode[]> = {
       label: "APIs REST",
       stack: "Go · Python · Laravel · Docker",
       detail:
-        "Microservicios y APIs de alto rendimiento sin tiempo de inactividad.",
+        "Microservicios, integraciones con CRM y APIs de alto rendimiento sin tiempo de inactividad.",
     },
     {
       id: "dashboards",

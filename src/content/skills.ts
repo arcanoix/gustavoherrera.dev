@@ -1,10 +1,13 @@
 export const SKILLS = {
   en: [
     {
-      category: "AI & LLMs",
+      category: "AI & Automation",
       items: [
         "Python",
         "FastAPI",
+        "n8n",
+        "Make",
+        "CRM",
         "OpenAI API",
         "Anthropic",
         "DeepSeek",
@@ -18,11 +21,27 @@ export const SKILLS = {
     },
     {
       category: "Backend",
-      items: ["Laravel", "PHP 8", "Node.js", "Python", "Django", "Spring Boot", "Ruby", "Go"],
+      items: [
+        "Laravel",
+        "PHP 8",
+        "Node.js",
+        "Python",
+        "Django",
+        "Spring Boot",
+        "Ruby",
+        "Go",
+      ],
     },
     {
       category: "Frontend",
-      items: ["React", "Vue.js", "Next.js", "Astro", "TypeScript", "Tailwind CSS"],
+      items: [
+        "React",
+        "Vue.js",
+        "Next.js",
+        "Astro",
+        "TypeScript",
+        "Tailwind CSS",
+      ],
     },
     {
       category: "Mobile",
@@ -39,10 +58,13 @@ export const SKILLS = {
   ],
   es: [
     {
-      category: "IA y LLMs",
+      category: "IA y Automatización",
       items: [
         "Python",
         "FastAPI",
+        "n8n",
+        "Make",
+        "CRM",
         "OpenAI API",
         "Anthropic",
         "DeepSeek",
@@ -56,11 +78,27 @@ export const SKILLS = {
     },
     {
       category: "Backend",
-      items: ["Laravel", "PHP 8", "Node.js", "Python", "Django", "Spring Boot", "Ruby", "Go"],
+      items: [
+        "Laravel",
+        "PHP 8",
+        "Node.js",
+        "Python",
+        "Django",
+        "Spring Boot",
+        "Ruby",
+        "Go",
+      ],
     },
     {
       category: "Frontend",
-      items: ["React", "Vue.js", "Next.js", "Astro", "TypeScript", "Tailwind CSS"],
+      items: [
+        "React",
+        "Vue.js",
+        "Next.js",
+        "Astro",
+        "TypeScript",
+        "Tailwind CSS",
+      ],
     },
     {
       category: "Móvil",
