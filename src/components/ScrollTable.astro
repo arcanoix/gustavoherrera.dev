@@ -43,10 +43,12 @@ if (headers.length) {
     Desliza horizontalmente para ver todas las columnas
     <span aria-hidden="true">→</span>
   </p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label={name}>
-    <table {...Astro.props}>
-      <caption class="sr-only">{name}</caption>
-      <Fragment set:html={labeled} />
-    </table>
+  <div class="table-scroll-wrap">
+    <div class="table-scroll" tabindex="0" role="region" aria-label={name}>
+      <table {...Astro.props}>
+        <caption class="sr-only">{name}</caption>
+        <Fragment set:html={labeled} />
+      </table>
+    </div>
   </div>
 </div>
