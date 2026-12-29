@@ -1,5 +1,20 @@
 import { useState } from "react"
 import { ChevronDown } from "lucide-react"
+import { FaInstagram, FaTiktok, FaXTwitter } from "react-icons/fa6"
+
+export type SocialPlatform = "x" | "tiktok" | "instagram"
+
+export interface ProjectSocial {
+  platform: SocialPlatform
+  url: string
+  label: string
+}
+
+const SOCIAL_ICONS = {
+  x: FaXTwitter,
+  tiktok: FaTiktok,
+  instagram: FaInstagram,
+} as const
 
 export interface OptimizedProjectImage {
   avifSrcset: string
@@ -12,6 +27,7 @@ export interface OptimizedProjectImage {
 export interface ProjectShowcaseItem {
   id: string
   title: string
+  role?: string
   inDevelopment: boolean
   highlight: string
   problem: string
@@ -19,6 +35,7 @@ export interface ProjectShowcaseItem {
   result: string
   tags: string[]
   links: { name: string; url: string }[]
+  socials?: ProjectSocial[]
   image?: OptimizedProjectImage
   screenshotAlt: string
 }
@@ -87,6 +104,11 @@ export default function CaseStudiesAccordion({
                     >
                       {project.title}
                     </span>
+                    {project.role && (
+                      <span className="inline-flex min-h-6 items-center rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 text-xs font-semibold text-violet-700 dark:border-violet-400/30 dark:bg-violet-400/10 dark:text-violet-300">
+                        {project.role}
+                      </span>
+                    )}
                     {project.inDevelopment && (
                       <span className="inline-flex min-h-6 items-center rounded-full border border-dashed border-violet-400/50 px-2.5 text-xs font-semibold text-violet-700 dark:text-violet-300">
                         {labels.inDevelopment}
@@ -203,8 +225,9 @@ export default function CaseStudiesAccordion({
                     ))}
                   </div>
 
-                  {project.links.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1">
+                  {(project.links.length > 0 ||
+                    (project.socials && project.socials.length > 0)) && (
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       {project.links.map((link) => (
                         <a
                           key={link.url}
@@ -217,6 +240,21 @@ export default function CaseStudiesAccordion({
                           <span aria-hidden="true">↗</span>
                         </a>
                       ))}
+                      {project.socials?.map((social) => {
+                        const Icon = SOCIAL_ICONS[social.platform]
+                        return (
+                          <a
+                            key={social.url}
+                            href={social.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={social.label}
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition-colors hover:border-violet-500/60 hover:text-violet-600 dark:border-white/10 dark:text-slate-200 dark:hover:border-violet-400/50 dark:hover:text-violet-400"
+                          >
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                        )
+                      })}
                     </div>
                   )}
                 </div>

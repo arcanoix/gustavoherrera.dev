@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets"
 import type { ImageMetadata } from "astro"
+import dayghost from "@/assets/projects/dayghost.png"
 import dgbakerycake from "@/assets/projects/dgbakerycake.png"
 import dgcost from "@/assets/projects/dgcost.png"
 import ferreapp from "@/assets/projects/ferreapp.png"
@@ -39,6 +40,7 @@ async function optimize(src: ImageMetadata) {
 }
 
 const images = {
+  dayghost: await optimize(dayghost),
   dgbakerycake: await optimize(dgbakerycake),
   dgcost: await optimize(dgcost),
   ferreapp: await optimize(ferreapp),

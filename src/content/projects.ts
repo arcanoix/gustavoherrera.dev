@@ -16,6 +16,7 @@ export const PROJECTS = {
     {
       id: "dgcost",
       title: "DgCost",
+      role: "Founder",
       inDevelopment: false,
       highlight: "dgcost.online",
       problem: "A simple way to calculate costs in gastronomy.",
@@ -27,6 +28,43 @@ export const PROJECTS = {
         {
           name: "DgCost website",
           url: "https://www.dgcost.online/",
+        },
+      ],
+    },
+    {
+      id: "dayghost",
+      title: "DayGhost Services",
+      role: "CEO",
+      inDevelopment: false,
+      highlight: "Tech Consulting · SMBs",
+      problem:
+        "Small and medium businesses needed technology consulting, web platforms, hosting, and process optimization from one partner.",
+      solution:
+        "DayGhost Services is a technology consulting venture delivering custom web platforms, online stores, hosting, and process integrations for SMBs.",
+      result:
+        "Active consulting venture with temporary landing site at dayghost-page.vercel.app and active social channels.",
+      tags: ["Consulting", "Web & Hosting", "Integrations", "SMBs"],
+      links: [
+        {
+          name: "DayGhost Services (temp)",
+          url: "https://dayghost-page.vercel.app/",
+        },
+      ],
+      socials: [
+        {
+          platform: "x" as const,
+          url: "https://x.com/dayghostservice",
+          label: "DayGhost Services on X",
+        },
+        {
+          platform: "tiktok" as const,
+          url: "https://www.tiktok.com/@dayghostservice",
+          label: "DayGhost Services on TikTok",
+        },
+        {
+          platform: "instagram" as const,
+          url: "https://www.instagram.com/dayghostservice",
+          label: "DayGhost Services on Instagram",
         },
       ],
     },
@@ -103,6 +141,7 @@ export const PROJECTS = {
     {
       id: "dgcost",
       title: "DgCost",
+      role: "Founder",
       inDevelopment: false,
       highlight: "dgcost.online",
       problem: "Calcular costos de forma sencilla en gastronomía.",
@@ -115,6 +154,43 @@ export const PROJECTS = {
         {
           name: "Sitio web de DgCost",
           url: "https://www.dgcost.online/",
+        },
+      ],
+    },
+    {
+      id: "dayghost",
+      title: "DayGhost Services",
+      role: "CEO",
+      inDevelopment: false,
+      highlight: "Consultoría · PyMEs",
+      problem:
+        "Las pequeñas y medianas empresas necesitaban consultoría tecnológica, presencia web, alojamiento y optimización de procesos con un solo aliado.",
+      solution:
+        "DayGhost Services es un emprendimiento de consultoría tecnológica que ofrece páginas web, tiendas en línea, hosting e integraciones para optimizar procesos en PyMEs.",
+      result:
+        "Emprendimiento activo con sitio temporal en dayghost-page.vercel.app y canales oficiales en redes sociales.",
+      tags: ["Consultoría", "Web y Hosting", "Integraciones", "PyMEs"],
+      links: [
+        {
+          name: "Sitio temporal de DayGhost",
+          url: "https://dayghost-page.vercel.app/",
+        },
+      ],
+      socials: [
+        {
+          platform: "x" as const,
+          url: "https://x.com/dayghostservice",
+          label: "DayGhost Services en X",
+        },
+        {
+          platform: "tiktok" as const,
+          url: "https://www.tiktok.com/@dayghostservice",
+          label: "DayGhost Services en TikTok",
+        },
+        {
+          platform: "instagram" as const,
+          url: "https://www.instagram.com/dayghostservice",
+          label: "DayGhost Services en Instagram",
         },
       ],
     },
