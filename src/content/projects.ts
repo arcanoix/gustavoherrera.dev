@@ -69,6 +69,26 @@ export const PROJECTS = {
       ],
     },
     {
+      id: "multi-llm-mcp",
+      title: "multi-llm-mcp",
+      role: "Creator",
+      inDevelopment: false,
+      highlight: "MCP · Multi-LLM",
+      problem:
+        "Coordinating multiple LLM providers and agent workflows requires fragmented tooling.",
+      solution:
+        "multi-llm-mcp provides a zero-dependency Node.js ESM MCP server with multi-provider routing and unified agent tools.",
+      result:
+        "Open source (MIT) on GitHub with MCP client compatibility, parallel multi-agent execution, and atomic agent hot-reload.",
+      tags: ["MCP", "Multi-LLM", "ESM", "Parallel"],
+      links: [
+        {
+          name: "GitHub repository",
+          url: "https://github.com/arcanoix/multi-llm-mcp",
+        },
+      ],
+    },
+    {
       id: "dgbakerycake",
       title: "DGBakeryCake",
       inDevelopment: false,
@@ -191,6 +211,26 @@ export const PROJECTS = {
           platform: "instagram" as const,
           url: "https://www.instagram.com/dayghostservice",
           label: "DayGhost Services en Instagram",
+        },
+      ],
+    },
+    {
+      id: "multi-llm-mcp",
+      title: "multi-llm-mcp",
+      role: "Creador",
+      inDevelopment: false,
+      highlight: "MCP · Multi-LLM",
+      problem:
+        "Coordinar múltiples proveedores LLM y flujos de agentes requiere herramientas fragmentadas.",
+      solution:
+        "multi-llm-mcp provee un servidor MCP ESM en Node.js sin dependencias que enruta múltiples proveedores y herramientas de agentes.",
+      result:
+        "Código abierto (MIT) en GitHub con compatibilidad MCP, ejecución paralela de agentes y recarga atómica sin sobrecarga.",
+      tags: ["MCP", "Multi-LLM", "ESM", "Paralelo"],
+      links: [
+        {
+          name: "Repositorio en GitHub",
+          url: "https://github.com/arcanoix/multi-llm-mcp",
         },
       ],
     },
