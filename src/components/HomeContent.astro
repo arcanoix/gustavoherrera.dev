@@ -11,6 +11,7 @@ import HeroCorePanel from "@/components/HeroCorePanel"
 import { FaGithub, FaLinkedin, FaDev, FaWhatsapp } from "react-icons/fa"
 import { FaXTwitter } from "react-icons/fa6"
 import SiteFooter from "@/components/SiteFooter.astro"
+import GithubYearModal from "@/components/GithubYearModal"
 import DiagnosisCta from "@/components/DiagnosisCta.astro"
 import { useTranslations } from "@/i18n/utils"
 import type { Lang } from "@/i18n/ui"
@@ -375,3 +376,4 @@ const t = useTranslations(lang)
 </main>
 
 <SiteFooter lang={lang} />
+<GithubYearModal lang={lang} client:idle />
